@@ -7,13 +7,12 @@ Item ID's are numerical values the game uses to determine which block is which. 
 ### Linking Configuration Files
 This plugin uses several configuration files in order for every aspect of the weapon to function. Configuration files are linked by setting the ID of the configuration to that where it is required. This tells the plugin to search for the information in that section of the file.
 
-Guns Configuration
-`M1Garand:
-  Ammo Parameters:
-    Projectile Set: _M1GarandBullet_
-`
-Projectiles Database
-`_M1GarandBullet_:
-  Projectile Set Name: _M1GarandBullet_
-`
+Guns Configuration  
+`M1Garand:`  
+`  Ammo Parameters:`  
+`    Projectile Set: M1GarandBullet`  
+Projectiles Database  
+`M1GarandBullet:`  
+`  Projectile Set Name: M1GarandBullet`  
+
 As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
