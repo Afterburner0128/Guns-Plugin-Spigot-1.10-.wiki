@@ -38,29 +38,29 @@ ConfigurationSection:
     Name: <Weapon Name>
     ID: <WeaponID>
     Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>
-    Weapon Description: §aStandard Infantry Rifle
+    Weapon Description: <Line1%Line2%Line3%And so forth>
   Ammunition Parameters:
-    Ammo Item: 264, 0
-    Ammo Capacity: 8
-    Remove Ammo Individually: false
-    Projectile Set: M1GarandBullet
+    Ammo Item: <Item ID, Item Data>
+    Ammo Capacity: <value>
+    Remove Ammo Individually:<true/false>
+    Projectile Set: <Projectile Set ID>
   Weapon Operation:
-    Attachment: true, M7GrenadeLauncher
-    Shoot Delay: 3
-    Reload Delay: 56
-    Firearm Type: SEMI-AUTOMATIC
-    Damage Set: M1GarandDamage
-    Automatic Reload: false
-    Right Click to Shoot: true
-    Jamming: false, 1000
-    Scope: false
-    Zoom Level: 2
-    Weight: 0
-    Crafting: false, M1GarandCrafting
+    Attachment: <true/false>, <Attachment ID>
+    Shoot Delay: <ticks>
+    Reload Delay: <ticks>
+    Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>
+    Damage Set:<Damage Set ID>
+    Automatic Reload:<true/false>
+    Right Click to Shoot: <true/false>
+    Jamming: <true/false>,<chance>
+    Scope:<true/false>
+    Zoom Level: <value>
+    Weight: <value>
+    Crafting: <true/false>,<Crafting Set ID>
   Sound Parameters:
-    Shoot Sound: ENTITY_BLAZE_DEATH, 1, 1
-    Reload Sound: ENTITY_CAT_PURREOW, 1, 1
-    Hammer Sound: BLOCK_CHORUS_FLOWER_GROW, 1, 1
+    Shoot Sound:<sound>, <volume>, <pitch>
+    Reload Sound: <sound>, <volume>, <pitch>
+    Hammer Sound: <sound>, <volume>, <pitch>
 ```
 ### Item Display Name
 `Name: <Weapon Name>`  
@@ -102,4 +102,3 @@ M1GarandBullet: <-- Equal to the "Projectile Set Name"
    Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
-
