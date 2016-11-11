@@ -12,18 +12,22 @@ This plugin uses several configuration files in order for every aspect of the we
 
 Guns Configuration  
 ```
-M1Garand:  
+M1Garand: <-- "ConfigurationSection" <-- Equal to the "ID"
+  Item Parameters:
+    ID: M1Garand <-- Equal to the "ConfigurationSection" name.
   Ammo Parameters:
-    Projectile Set: M1GarandBullet 
+    Projectile Set: M1GarandBullet <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE CUSTOM GUN DATA
 ```
 Projectiles Database  
 ```
-M1GarandBullet:  
-   Projectile Set Name: M1GarandBullet 
+M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name"  
+   Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
-
+## Reloading System
+A gun can be reloaded whenever the player wants, usually when reloading the gun is out of ammo, and more ammo is required. The gun will not do anything if the player does not have the `Ammo Item: <Item ID, Item Data>` in their inventory. If the gun is reloaded while it still has ammo left the gun will remove all the ammo remaining in the gun, and create a new item storing the amount of ammo left in the gun. If the gun is reloaded again, the amount of ammo stored in the ammo item the gun had created will be added to the guns value. If the ammo item does not have a value stored in it, the gun will receive the amount of ammo it can carry.
 As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
-
 # Configuration Files
 To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
 ## Guns Configuration
@@ -72,5 +76,30 @@ M1Garand: <-- Must be that same as the ID.
     Name: §eM1 Garand
     ID: M1Garand <-- Must be the same as the Configuration Section.
 ```
-### Weapon Item:
-`Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>` Sets the item that acts as the weapon. For example if you set the Weapon Item as `Weapon Item: 292, 1, 1, true`. Whenever you right click this item (so long as the item was obtained using the `/guns give` command), the weapon will shoot. For more information on the Weapon Item value see the `Getting Started` section, under `Item ID System`.
+### Weapon Item
+`Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>` Sets the item that acts as the weapon. For example if you set the Weapon Item as `Weapon Item: 292, 1, 1, true`. Whenever you right click this item (so long as the item was obtained using the `/guns give` command), the weapon will shoot. For more information on the Weapon Item values see the `Getting Started` section, under `Item ID System`.
+### Weapon Description:
+`Weapon Description: <What ever your want>` The Weapon Description sets the text under the Weapon Items display name. The text is separated by "%" symbols, and the text also uses the "§" symbol to set the colour of the text. Whenever setting white text the symbol "§r" must be used, otherwise the text will be purple, and italicized.
+### Ammo Item
+`Ammo Item: <Item ID, Item Data>` This is the item the plugin looks for whenever the gun is reloaded. Variables for the amount of items removed can be set via the `Remove Ammo Individually: <true/false>` parameter. For more information on the Ammo Item values see the `Getting Started` section, under `Item ID System`.
+### Ammo Capacity
+`Ammo Capacity: <value>` The Ammo Capacity sets how many times the gun can be shot before it has to be reloaded. The gun can be forced to reload half empty, and with a half empty magazine/cartridge/clip whatever. For more information on the reloading system see the `Getting Started` section under `Reloading System`.
+### Remove Ammo Individually
+` Remove Ammo Individually: <true/false>` If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
+### Projectile Set
+`Projectile Set: <Projectile ID>` This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Set ID`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
+   
+Guns Configuration  
+```
+M1Garand:  
+  Ammo Parameters:
+    Projectile Set: M1GarandBullet <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE REST OF THE GUN DATA
+```
+Projectiles Database  
+```
+M1GarandBullet: <-- Equal to the "Projectile Set Name"  
+   Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+
