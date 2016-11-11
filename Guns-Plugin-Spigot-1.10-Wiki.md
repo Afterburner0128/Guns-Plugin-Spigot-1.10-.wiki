@@ -1,5 +1,5 @@
 #Table of Contents
-
+*THIS PAGE IS INCOMPLETE*
 # Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
 ## Commands
