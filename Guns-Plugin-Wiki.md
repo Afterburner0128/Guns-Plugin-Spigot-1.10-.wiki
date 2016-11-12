@@ -1,0 +1,131 @@
+#Table of Contents
+*THIS PAGE IS INCOMPLETE*
+# Before You Get Started
+This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
+## Commands
+`/guns give <WeaponID>` Gives the player a the weapon specified by the ID.
+`/guns list` Shows the player all the possible weapons they can retrieve.
+## Item ID System
+Item ID's are numerical values the game uses to determine which block is which. Item ID's also contain their data, or subitem value, how many items the game will give you, and if the item is breakable or not. Item ID's are set in this format: Item ID, Item Data, Item Amount, Unbreakable <true/false>. When setting the data value, if the item doesn't have a data value other than one, the data value will be ignored, and will return a value of 0. If the item has a durability bar, the item will be damaged to the extent of the data value (for example if an item has a durability of 60 hits, and the data value is equal to 1, the game will provide an item with a durability of 59). This is very useful for 3D resource packs, that have different item models for each durability value, these are called Item Predicates. When using an item with a durability bar, and setting a data value, the unbreakable setting must be set to true.
+## Linking Configuration Files
+This plugin uses several configuration files in order for every aspect of the weapon to function. Configuration files are linked by setting the ID of the configuration to that where it is required. This tells the plugin to search for the information in that section of the file.
+
+Guns Configuration  
+```
+M1Garand: <-- "ConfigurationSection" <-- Equal to the "ID"
+  Item Parameters:
+    ID: M1Garand <-- Equal to the "ConfigurationSection" name.
+  Ammo Parameters:
+    Projectile Set: M1GarandBullet <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE CUSTOM GUN DATA
+```
+Projectiles Database  
+```
+M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name"  
+   Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+## Reloading System
+A gun can be reloaded whenever the player wants, usually when reloading the gun is out of ammo, and more ammo is required. The gun will not do anything if the player does not have the `Ammo Item: <Item ID, Item Data>` in their inventory. If the gun is reloaded while it still has ammo left the gun will remove all the ammo remaining in the gun, and create a new item storing the amount of ammo left in the gun. If the gun is reloaded again, the amount of ammo stored in the ammo item the gun had created will be added to the guns value. If the ammo item does not have a value stored in it, the gun will receive the amount of ammo it can carry. To reload press your drop key, commonly [Q]. The gun can never be dropped unless the player dies, dropping the weapon triggers a reload.
+As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. [To drop the weapon hold shift and your drop key, this will not trigger the reload (This feature will be added in version 1.1)]. 
+# Configuration Files
+To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
+## Guns Configuration
+This configuration is where you store all of the data for your guns. Think of it as the core component that all the other parameters connect to, sort of like a motherboard. Multiple configurations have to connect to this configuration in order for the plugin to function properly. 
+```
+ConfigurationSection:
+  Item Parameters:
+    Name: <Weapon Name>
+    ID: <WeaponID>
+    Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>
+    Weapon Description: <Line1%Line2%Line3%And so forth>
+  Ammunition Parameters:
+    Ammo Item: <Item ID, Item Data>
+    Ammo Capacity: <value>
+    Remove Ammo Individually:<true/false>
+    Projectile Set: <Projectile Set ID>
+  Weapon Operation:
+    Attachment: <true/false>, <Attachment ID>
+    Shoot Delay: <ticks>
+    Reload Delay: <ticks>
+    Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>
+    Damage Set:<Damage Set ID>
+    Automatic Reload:<true/false>
+    Right Click to Shoot: <true/false>
+    Jamming: <true/false>,<value>
+    Scope:<true/false>
+    Zoom Level: <value>
+    Weight: <value>
+    Crafting: <true/false>,<Crafting Set ID>
+  Sound Parameters:
+    Shoot Sound:<sound>, <volume>, <pitch>
+    Reload Sound: <sound>, <volume>, <pitch>
+    Hammer Sound: <sound>, <volume>, <pitch>
+```
+### Item Display Name
+`Name: <Weapon Name>`  
+Sets the weapons display name. To add colour to the name use the standard formatting code text "§".
+### ID
+`ID: <WeaponID>`  
+This is the string the plugin looks for whenever the guns command, and any other event requiring data from the config. This string must be the exact same as the Configuration Section the weapon data is stored. The Configuration Section, and the ID, cannot have spaces, commas, semicolons, colour codes, etc.
+
+For example:  
+```
+M1Garand: <-- "ConfigurationSection" <-- Must be that same as the ID.
+  Item Parameters:
+    Name: §eM1 Garand
+    ID: M1Garand <-- Must be the same as the Configuration Section.
+```
+### Weapon Item
+`Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>` Sets the item that acts as the weapon. For example if you set the Weapon Item as `Weapon Item: 292, 1, 1, true`. Whenever you right click this item (so long as the item was obtained using the `/guns give` command), the weapon will shoot. For more information on the Weapon Item values see the `Getting Started` section, under `Item ID System`.
+### Weapon Description:
+`Weapon Description: <What ever your want>` The Weapon Description sets the text under the Weapon Items display name. The text is separated by "%" symbols, and the text also uses the "§" symbol to set the colour of the text. Whenever setting white text the symbol "§r" must be used, otherwise the text will be purple, and italicized.
+### Ammo Item
+`Ammo Item: <Item ID, Item Data>` This is the item the plugin looks for whenever the gun is reloaded. Variables for the amount of items removed can be set via the `Remove Ammo Individually: <true/false>` parameter. For more information on the Ammo Item values see the `Getting Started` section, under `Item ID System`.
+### Ammo Capacity
+`Ammo Capacity: <value>` The Ammo Capacity sets how many times the gun can be shot before it has to be reloaded. The gun can be forced to reload half empty, and with a half empty magazine/cartridge/clip whatever. For more information on the reloading system see the `Getting Started` section under `Reloading System`.
+### Remove Ammo Individually
+` Remove Ammo Individually: <true/false>` If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
+### Projectile Set
+`Projectile Set: <Projectile ID>` This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Set ID`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
+   
+Guns Configuration  
+```
+M1Garand:  
+  Ammo Parameters:
+    Projectile Set: M1GarandBullet <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE REST OF THE GUN DATA
+```
+Projectiles Database  
+```
+M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name"  
+   Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+### Shoot Delay
+`Shoot Delay: <ticks>` The time it takes for the gun to shoot. This parameter is measured in ticks. For AUTOMATIC guns, the best delay settings is `Shoot Delay: 3`, therefore the mechanics of the gun don't seem off. This delay is effective for AUTOMATIC, and BOLT-ACTION rifles. It is suggested that the delay not go above 5 ticks.
+### Reload Delay
+`Reload Delay: <ticks>` The time it takes for the gun to reload. This parameter is measured in ticks. Please note that it is recommended if custom sounds are being used, that the reload sound matches the time it takes to reload.  
+`Amount of time it takes for the sound to complete x 20 = Reload Delay'
+### Firearm Type
+` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` Sets the mode the gun uses. The parameters are straight foreword, however the for BOLT_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the BOLT-ACTION parameter, even though a missile launcher is not a bolt action weapon. In short the `<SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
+### Damage Set
+`Damage Set:<Damage Set ID>` The parameters the gun uses whenever a projectile hits the ground, or damages an entity. Requires the DamageDatabase to be linked. For example:  
+  
+Guns Configuration  
+```
+M1Garand:  
+  Ammo Parameters:
+    Damage Set: M1GarandDamage <-- MUST be equal to the "Set ID" 
+    //INCLUDES THE REST OF THE GUN DATA
+```
+Damage Database  
+```
+M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Set ID"  
+   Set ID: M1GarandDamage <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM DAMAGE DATA
+``` 
+### Automatic Reload
+`Automatic Reload:<true/false>` If set to true when the last round is fired the gun will automatically reload. The weapon can still be manually reloaded so long as that the gun still has some ammo left. To reload manually press your drop key, most commonly [Q]. If set to false, when the last round is fired, the drop key must be pressed to reload the gun manually.
+### Jamming
+`Jamming: <true/false>,<value>` When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
