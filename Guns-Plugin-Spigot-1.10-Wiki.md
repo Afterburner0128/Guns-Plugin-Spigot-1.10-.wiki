@@ -179,9 +179,9 @@ WITHER_SKULL
 SNOWBALL  
 ```
 ### Projectile Velocity
-`Projectile Velocity: <value>` Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 60 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
+`Projectile Velocity: <value>` Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 10 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
 ### Projectile Spread
-`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 1 will reach CSGO levels of accuracy. The use of decimals is therefore required.
+`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 1 will reach CSGO levels of accuracy. The use of decimals is therefore required. The greater the Projectile Velocity the less effect the projectile spread has. For example, the projectile velocity is 5, and the spread is 1.2. to reach the same amount of spread with a velocity of 10, the projectile spread must be 2.4
 ### Projectile Amount
 `Projectile Amount: <value>` This parameter sets how many projectile are shot at once. The greater the value the more projectile are shot. For example if the value is 8, whenever the weapon is fired, 8 projectile will be shot, achieving a shotgun effect. This value does not effect how much ammo is removed. No matter the value only one round/bullet will be removed.
 ###  Projectile Trail
