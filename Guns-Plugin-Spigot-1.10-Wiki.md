@@ -30,7 +30,7 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
 ``` 
 ## Reloading System
 A gun can be reloaded whenever the player wants, usually when reloading the gun is out of ammo, and more ammo is required. The gun will not do anything if the player does not have the `Ammo Item: <Item ID, Item Data>` in their inventory. If the gun is reloaded while it still has ammo left the gun will remove all the ammo remaining in the gun, and create a new item storing the amount of ammo left in the gun. If the gun is reloaded again, the amount of ammo stored in the ammo item the gun had created will be added to the guns value. If the ammo item does not have a value stored in it, the gun will receive the amount of ammo it can carry. To reload press your drop key, commonly [Q]. The gun can never be dropped unless the player dies, dropping the weapon triggers a reload.
-As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. [To drop the weapon hold shift and your drop key, this will not trigger the reload (This feature will be added in version 1.1)]. 
+As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
 # Configuration Files
 To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
 ## Guns Configuration
@@ -60,6 +60,7 @@ ConfigurationSection:
     Zoom Level: <value>
     Weight: <value>
     Crafting: <true/false>,<Crafting Set ID>
+    Shift Weapon Drop: <true/false>
   Sound Parameters:
     Shoot Sound:<sound>, <volume>, <pitch>
     Reload Sound: <sound>, <volume>, <pitch>
@@ -130,8 +131,12 @@ M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Set ID"
 ``` 
 ### Automatic Reload
 `Automatic Reload:<true/false>` If set to true when the last round is fired the gun will automatically reload. The weapon can still be manually reloaded so long as that the gun still has some ammo left. To reload manually press your drop key, most commonly [Q]. If set to false, when the last round is fired, the drop key must be pressed to reload the gun manually.
+### Right Click to Shoot
+`Right Click to Shoot: <true/false>` If set to true, whenever the player right clicks the gun will shoot, dan left clicking will trigger the secondary functions. If set to false, whenever the player left clicks the weapon will shoot, and right clicking will trigger secondary functions.
 ### Jamming
 `Jamming: <true/false>,<value>` When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
+### Shift Weapon Drop
+`Shift Weapon Drop: <true/false>`If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
 ## Projectiles Database
 This configuration component, is what sets the data, and how each projectile functions when being shot form any sort of weapon. This component must be linked to the GunsConfiguration, and is optional for the AttachmentsConfiguration.
 ```
