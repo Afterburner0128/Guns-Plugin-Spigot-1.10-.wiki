@@ -90,7 +90,7 @@ M1Garand: <-- "ConfigurationSection" <-- Must be that same as the ID.
 ### Remove Ammo Individually
 ` Remove Ammo Individually: <true/false>` If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
 ### Projectile Set
-`Projectile Set: <Projectile ID>` This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Set ID`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
+`Projectile Set: <Projectile ID>` This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Projectile Set Name`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
    
 Guns Configuration  
 ```
@@ -124,7 +124,7 @@ M1Garand:
 ```
 Damage Database  
 ```
-M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Set ID"  
+M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Set ID"  
    Set ID: M1GarandDamage <-- Equal to the "ConfigurationSection" name.
    //INCLUDES ALL OF THE CUSTOM DAMAGE DATA
 ``` 
@@ -132,3 +132,79 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Set ID"
 `Automatic Reload:<true/false>` If set to true when the last round is fired the gun will automatically reload. The weapon can still be manually reloaded so long as that the gun still has some ammo left. To reload manually press your drop key, most commonly [Q]. If set to false, when the last round is fired, the drop key must be pressed to reload the gun manually.
 ### Jamming
 `Jamming: <true/false>,<value>` When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
+## Projectiles Database
+This configuration component, is what sets the data, and how each projectile functions when being shot form any sort of weapon. This component must be linked to the GunsConfiguration, and is optional for the AttachmentsConfiguration.
+```
+ConfigurationSection:
+  Projectile Set Name: <Projectile ID>
+  Projectile Type: <Projectile Type>
+  Projectile Velocity: <value>
+  Projectile Spread: <value>
+  Projectile Amount: <value>
+  Particle Trail:<true/false>,<Particle ID>
+  Remove Arrow on Hit: <true/false>
+  Projectile Bounce: <true/false>
+  Cancel Enderpearl Teleport: <true/false>
+  Cancel Egg Spawn: <true/false>
+  Entity Hit Sound: <sound>, <volume>, <pitch>
+```
+### Projectile Set Name
+`Projectile Set Name: <Projectile ID>` This is the value that is used to link the projectile set with one of the guns in the Guns Configuration. The information gathered from this config links to one of the guns specified in the Guns Configuration. For example:
+```
+M1Garand:  
+  Ammo Parameters:
+    Projectile Set: M1GarandBullet <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE REST OF THE GUN DATA
+```
+Projectiles Database  
+```
+M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name"  
+   Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+### Projectile Type
+`Projectile Type: <Projectile Type>` Sets what the projectile is going to be once shot from any sort of weapon. The value specified in this parameter will be what is shot from the weapon. Only specific projectiles can be used with this plugin, as others will return an error. These projectiles include: 
+```
+ARROW  
+TIPPED_ARROW  
+SPECTRAL_ARROW  
+EGG  
+FIREBALL  
+SMALL_FIREBALL  
+SPLASH_POTION  
+DRAGON_FIREBALL  
+ENDERPEARL  
+THROWN_EXP_BOTTLE  
+WITHER_SKULL  
+SNOWBALL  
+```
+### Projectile Velocity
+`Projectile Velocity: <value>` Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 60 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
+### Projectile Spread
+`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 1 will reach CSGO levels of accuracy. The use of decimals is therefore required.
+### Projectile Amount
+`Projectile Amount: <value>` This parameter sets how many projectile are shot at once. The greater the value the more projectile are shot. For example if the value is 8, whenever the weapon is fired, 8 projectile will be shot, achieving a shotgun effect. This value does not effect how much ammo is removed. No matter the value only one round/bullet will be removed.
+###  Projectile Trail
+`Particle Trail:<true/false>,<Particle ID>` If set to true a trail of particles will be created behind the projectile. This requires a ConfigurationSection from the ParticlesDatabase to be linked. Particles are spawned one every tick, this parameter cannot be changed yet. For example:
+Projectiles Database  
+```
+M1GarandBullet:
+   Projectile Set Name: M1GarandBullet
+   Particle Trail: true, M1GarandTrail <-- MUST be equal to the "Effect ID"" 
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+Particles Database
+```
+M1GarandTrail: <-- "ConfigurationSection" <-- Equal to the "Effect ID" 
+  Effect ID: M1GarandTrail <-- Equal to the "ConfigurationSection".
+```
+### Remove Arrow on Hit
+`Remove Arrow on Hit: <true/false>` If the projectile is an arrow, and this parameter is set to true, the arrow will be removed once it hits the ground.
+### Projectile Bounce
+`Projectile Bounce: <true/false>` If set to true, the projectile will have a chance of bouncing off its target. This only works for `ARROW, TIPPED_ARROW, and SPECTRAL_ARROWs`.
+### Cancel Enderpearl Teleport
+`Cancel Enderpearl Teleport: <true/false>` If the projectile being used is an Enderpearl, and this parameter is set to true, the enderpearl will not teleport the player once it lands.
+### Cancel Egg Spawn
+`Cancel Egg Spawn: <true/false>` If set to true, and the projectile is an Egg, the egg will not hatch once it hits the ground.
+### Entity Hit Sound
+`Entity Hit Sound: <sound>, <volume>, <pitch>` The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
