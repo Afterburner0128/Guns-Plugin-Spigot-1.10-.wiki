@@ -195,7 +195,7 @@ Projectiles Database
 ```
 M1GarandBullet:
    Projectile Set Name: M1GarandBullet
-   Particle Trail: true, M1GarandTrail <-- MUST be equal to the "Effect ID"" 
+   Particle Trail: true, M1GarandTrail <-- MUST be equal to the "Effect ID"
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
 Particles Database
@@ -213,3 +213,71 @@ M1GarandTrail: <-- "ConfigurationSection" <-- Equal to the "Effect ID"
 `Cancel Egg Spawn: <true/false>` If set to true, and the projectile is an Egg, the egg will not hatch once it hits the ground.
 ### Entity Hit Sound
 `Entity Hit Sound: <sound>, <volume>, <pitch>` The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
+## Particles Database
+This component set all of the data the plugin uses to spawn particles, wherever needed. Particles in spigot have gotten more advanced, than its bucket predecessor and therefore requires a database of their own for maximum customization.
+```
+ConfigurationSection:
+  Effect ID: ParticleSetID
+  Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  Block ID: <value>
+  Block Data: <value>
+```
+### Effect ID
+`Effect ID: ParticleSetID` This is the value the plugin looks for whenever the particles option is called. This option requires linking configuration files. Once linked the plugin will retrieve the rest of the data from the configuration section. For example:
+
+Projectiles Database
+```
+M1GarandBullet:
+  Projectile Set Name: M1GarandBullet
+  Particle Trail: true, M1GarandParticleTrail <-- MUST be equal to the "Effect ID"
+  //CONTAINS THE REST OF THE PROJECTILE DATA
+```
+   
+Particles Database
+```
+M1GarandParticleTrail: <-- ConfigurationSection <-- MUST be equal to the "Effect ID"
+  Effect ID: M1GarandParticleTrail <-- MUST be equal to the "ConfigurationSection" 
+  //CONTAINS THE REST OF THE PARTICLE DATA
+```
+### Particles:
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+The particles field calls off of the particle effects to be used, and groups the  as one big particle set. This allows the plugin to generate multiple particle effects at once to create better effects than having the entire ConfigurationSection represent only one particle effect. The rest of the data consists of particle settings to tweak how particles behave and interact with the game. Particles are not mandatory and are optional to use. To turn off particles, there should be a true/false value there the configurations are linked, set the value to false to remove particles. Particles when used in heavy numbers may also cause lag, this cannot be fixed as it is the way Minecraft generates particles that causes lag. Particles will also no longer be created once a projectile hits an entity, or the ground.
+### Particle Name
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+Sets the type of particle to be used. To see a list of the usable particles, visit this page: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html Please note that the particles must be in capital letters, and must state exactly  what the Spigot Docs page states, otherwise the plugin will not know what particles to use.
+### Offset X, Y, Z
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+When particles spawn they are spawned at a central point. This point is commonly at the location of an item, or projectile. off setting the particles moves it up, down, left or right from the particles original spawn location. This allows a the particles to cover a large area while only having the plugin to use one location to generate the particles. For parties to follow a straight path when using projectiles set all three offsets to 0, there the particles will spawn where the projectile is located at any point during flight.
+### Particle Speed
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+Sets how fast the particles fly/moves from its location to any random nearby location.
+### Particle Amount
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+Sets the amount of particles that are spawned in at once. This parameter may increase lag.
+### Particle Colour
+```
+Particles:
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+```
+*Not functional, Will be fixed*
+### Block ID
+`Block ID: <value>` If the ParticleName in one of the Particles list is set to BLOCK_DUST, the particle will take up the block represented by the Block ID, for example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, the particles will retain the texture of Oak Logs, and look like an Oak Log has been broken.
+### Block Data
+`Block Data: <value>` This parameter adds a data value to the the BLOCK_DUST effect where if the Block ID parameter contains a value the block data will add a sub value. For example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, and The Block Data is set to 1, the particles will not retain the texture of Oak Logs (ID 17: Data 0), but will retain  the texture of Spruce Logs (ID 17: Data 1).
