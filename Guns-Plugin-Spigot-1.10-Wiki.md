@@ -1,4 +1,3 @@
-#Table of Contents
 *THIS PAGE IS INCOMPLETE*
 # Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
@@ -33,6 +32,41 @@ A gun can be reloaded whenever the player wants, usually when reloading the gun 
 As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
 # Configuration Files
 To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
+## Settings
+This file is to set operation parameters for the whole plugin, and is not individual to one weapon, as the rest of the files are. For now the configuration only contains chat messages for weapon operation. These messages retain multiple variables, and can be configured for a different look, and feel of the plugin.
+```
+Messages:
+  Shoot Message: 'Message'
+  Out of Ammo: 'Message'
+  Empty Weapon: 'Message'
+  Weapon Jammed: 'Message'
+  Reloading Message: 'Message'
+  Received Weapon: 'Message'
+  Ammo Item Display: 'Message'
+```
+### Messages
+Messages are capable of retaining multiple variables. Each messages is straight forward, and can be easily understood via the operation of the guns with original messages when the config is reset. Each value will be shown below.
+```
+Varaibles:
+   %WeaponName% : Retrieves the weapons display name.
+   %WeaponID% : Retrieves the weapons ID.
+   %MaxAmmo% : Displays the weapons max capacity.
+   %CurrentAmmo% : Displays the amount of ammo the weapon currently holds.
+ 
+   Beta 1.1.5 Below:
+   %GunID% : Retrieves the guns ID. (Only works with the "Received Weapon" message, %WeaponID% will not work).
+   %GunName% : Retrieves the guns display name. (Only works with the "Received Weapon", and "Ammo Item Display" message, %WeaponName% will not work).
+   %AmmoAmount% : Displays the amount of ammo the weapon currently holds. (Only works with the "Ammo Item Display" message, %CurrentAmount% will not work).
+
+   *Messages*     *Operation*                       *Variables*
+   Shoot Message: 'Run whenever the weapon is shot' [%WeaponName%, %MaxAmmo%, %CurrentAmmo%]
+   Out of Ammo: 'Run whenever the gun is reloaded, but the player has no ammo in inventory' [%WeaponName%, %MaxAmmo%, %CurrentAmmo%]
+   Empty Weapon: 'Run whenever the gun is reloaded, but the player does have ammo in inventory' [%WeaponName%, %MaxAmmo%, %CurrentAmmo%]
+   Weapon Jammed: 'Run whenever the weapon has jammed see "Guns Configuration", under "Jamming"' [%WeaponName%]
+   Reloading Message: 'Run whenever the player reloads the weapon (Is triggered before the reload delay)' [%WeaponName%, %MaxAmmo%]
+   Received Weapon: 'Run whenever the player receives a weapon via command line' [%GunName%, %GunID%]
+   Ammo Item Display: 'The display name of the ammo item if "GunsConfiguration", under "RemoveAmmoIndividually" is set to false' [%GunName%, %AmmoAmount%]
+```
 ## Guns Configuration
 This configuration is where you store all of the data for your guns. Think of it as the core component that all the other parameters connect to, sort of like a motherboard. Multiple configurations have to connect to this configuration in order for the plugin to function properly. 
 ```
@@ -186,7 +220,7 @@ SNOWBALL
 ### Projectile Velocity
 `Projectile Velocity: <value>` Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 10 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
 ### Projectile Spread
-`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 1 will reach CSGO levels of accuracy. The use of decimals is therefore required. The greater the Projectile Velocity the less effect the projectile spread has. For example, the projectile velocity is 5, and the spread is 1.2. to reach the same amount of spread with a velocity of 10, the projectile spread must be 2.4
+`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 75 will reach CSGO levels of accuracy. The greater the Projectile Velocity the less effect the projectile spread has. For example, the projectile velocity is 5, and the spread is 50. to reach the same amount of spread with a velocity of 10, the projectile spread must be 100
 ### Projectile Amount
 `Projectile Amount: <value>` This parameter sets how many projectile are shot at once. The greater the value the more projectile are shot. For example if the value is 8, whenever the weapon is fired, 8 projectile will be shot, achieving a shotgun effect. This value does not effect how much ammo is removed. No matter the value only one round/bullet will be removed.
 ###  Projectile Trail
@@ -220,7 +254,6 @@ ConfigurationSection:
   Effect ID: ParticleSetID
   Particles:
   - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
   Block ID: <value>
   Block Data: <value>
 ```
@@ -244,39 +277,33 @@ M1GarandParticleTrail: <-- ConfigurationSection <-- MUST be equal to the "Effect
 ### Particles:
 ```
 Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
 ```
 The particles field calls off of the particle effects to be used, and groups the  as one big particle set. This allows the plugin to generate multiple particle effects at once to create better effects than having the entire ConfigurationSection represent only one particle effect. The rest of the data consists of particle settings to tweak how particles behave and interact with the game. Particles are not mandatory and are optional to use. To turn off particles, there should be a true/false value there the configurations are linked, set the value to false to remove particles. Particles when used in heavy numbers may also cause lag, this cannot be fixed as it is the way Minecraft generates particles that causes lag. Particles will also no longer be created once a projectile hits an entity, or the ground.
 ### Particle Name
 ```
 Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
 ```
 Sets the type of particle to be used. To see a list of the usable particles, visit this page: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html Please note that the particles must be in capital letters, and must state exactly  what the Spigot Docs page states, otherwise the plugin will not know what particles to use.
 ### Offset X, Y, Z
 ```
 Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
 ```
 When particles spawn they are spawned at a central point. This point is commonly at the location of an item, or projectile. off setting the particles moves it up, down, left or right from the particles original spawn location. This allows a the particles to cover a large area while only having the plugin to use one location to generate the particles. For parties to follow a straight path when using projectiles set all three offsets to 0, there the particles will spawn where the projectile is located at any point during flight.
 ### Particle Speed
 ```
 Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
 ```
 Sets how fast the particles fly/moves from its location to any random nearby location.
 ### Particle Amount
 ```
 Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
+  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount
 ```
 Sets the amount of particles that are spawned in at once. This parameter may increase lag.
-### Particle Colour
-```
-Particles:
-  - ParticleName, OffsetX, OffsetY, OffsetZ, ParticleSpeed, ParticleAmount, ParticleColour
-```
-*Not functional, Will be fixed*
 ### Block ID
 `Block ID: <value>` If the ParticleName in one of the Particles list is set to BLOCK_DUST, the particle will take up the block represented by the Block ID, for example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, the particles will retain the texture of Oak Logs, and look like an Oak Log has been broken.
 ### Block Data
