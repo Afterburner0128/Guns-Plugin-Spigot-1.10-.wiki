@@ -1,15 +1,28 @@
 *THIS PAGE IS INCOMPLETE*
-# Before You Get Started
+# Table of Contents  
+* [Before You Get Started](#beforeyougetstarted)  
+   * [Commands](#commands)  
+   * [Item ID System](#itemidsystem)
+   * [Sound Parameters](#soundparameters) 
+   * [Linking Configuration Files](#linkingconfigurationfiles)
+   * [Reloading System](#reloadingsystem)   
+* [Configuration Files](#configurationfiles) 
+   * [Settings](#settings)    
+   * [Guns Configuration](#gunsconfiguration)    
+   * [Projectiles Database](#projectilesdatabase)   
+   * [Particles Database](#particlesdatabase)        
+  
+#<a name="beforeyougetstarted"></a>Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
-## Commands
+##<a name="commands"></a>Commands
 `/guns give <WeaponID>` Gives the player a the weapon specified by the ID.
 `/guns list` Shows the player all the possible weapons they can retrieve.
-## Item ID System
+##<a name="itemidsystem"></a>Item ID System
 Item ID's are numerical values the game uses to determine which block is which. Item ID's also contain their data, or subitem value, how many items the game will give you, and if the item is breakable or not. Item ID's are set in this format: Item ID, Item Data, Item Amount, Unbreakable <true/false>. When setting the data value, if the item doesn't have a data value other than one, the data value will be ignored, and will return a value of 0. If the item has a durability bar, the item will be damaged to the extent of the data value (for example if an item has a durability of 60 hits, and the data value is equal to 1, the game will provide an item with a durability of 59). This is very useful for 3D resource packs, that have different item models for each durability value, these are called Item Predicates. When using an item with a durability bar, and setting a data value, the unbreakable setting must be set to true.
-##Sound Parameters
+##<a name="soundparameters"></a>Sound Parameters
 Sounds are always in this format `Sound:<sound>, <volume>, <pitch>`. the standard volume and pitch are set to one. This will make the sound as if it was coming straight from the audio file. The sound used is defined by the spigot docs, and each sound must equal that as stated in the spigot docs, if any different the plugin will not recognize the sound.  
 https://hub.spigotmc.org/javadocs/spigot/
-## Linking Configuration Files
+##<a name="linkingconfigurationfiles"></a>Linking Configuration Files
 This plugin uses several configuration files in order for every aspect of the weapon to function. Configuration files are linked by setting the ID of the configuration to that where it is required. This tells the plugin to search for the information in that section of the file.
 
 Guns Configuration  
@@ -27,12 +40,12 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
    Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
-## Reloading System
+##<a name="reloadingsystem"></a>Reloading System
 A gun can be reloaded whenever the player wants, usually when reloading the gun is out of ammo, and more ammo is required. The gun will not do anything if the player does not have the `Ammo Item: <Item ID, Item Data>` in their inventory. If the gun is reloaded while it still has ammo left the gun will remove all the ammo remaining in the gun, and create a new item storing the amount of ammo left in the gun. If the gun is reloaded again, the amount of ammo stored in the ammo item the gun had created will be added to the guns value. If the ammo item does not have a value stored in it, the gun will receive the amount of ammo it can carry. To reload press your drop key, commonly [Q]. The gun can never be dropped unless the player dies, dropping the weapon triggers a reload.
 As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
-# Configuration Files
+#<a name="configurationfiles"></a>Configuration Files
 To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
-## Settings
+##<a name="settings"></a>Settings
 This file is to set operation parameters for the whole plugin, and is not individual to one weapon, as the rest of the files are. For now the configuration only contains chat messages for weapon operation. These messages retain multiple variables, and can be configured for a different look, and feel of the plugin.
 ```
 Messages:
@@ -67,7 +80,7 @@ Varaibles:
    Received Weapon: 'Run whenever the player receives a weapon via command line' [%GunName%, %GunID%]
    Ammo Item Display: 'The display name of the ammo item if "GunsConfiguration", under "RemoveAmmoIndividually" is set to false' [%GunName%, %AmmoAmount%]
 ```
-## Guns Configuration
+##<a name="gunsconfiguration"></a>Guns Configuration 
 This configuration is where you store all of the data for your guns. Think of it as the core component that all the other parameters connect to, sort of like a motherboard. Multiple configurations have to connect to this configuration in order for the plugin to function properly. 
 ```
 ConfigurationSection:
@@ -171,7 +184,7 @@ M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Set ID"
 `Jamming: <true/false>,<value>` When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
 ### Shift Weapon Drop
 `Shift Weapon Drop: <true/false>`If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
-## Projectiles Database
+##<a name="projectilesdatabase"></a>Projectiles Database
 This configuration component, is what sets the data, and how each projectile functions when being shot form any sort of weapon. This component must be linked to the GunsConfiguration, and is optional for the AttachmentsConfiguration.
 ```
 ConfigurationSection:
@@ -247,7 +260,7 @@ M1GarandTrail: <-- "ConfigurationSection" <-- Equal to the "Effect ID"
 `Cancel Egg Spawn: <true/false>` If set to true, and the projectile is an Egg, the egg will not hatch once it hits the ground.
 ### Entity Hit Sound
 `Entity Hit Sound: <sound>, <volume>, <pitch>` The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
-## Particles Database
+##<a name="particlesdatabase"></a>Particles Database
 This component set all of the data the plugin uses to spawn particles, wherever needed. Particles in spigot have gotten more advanced, than its bucket predecessor and therefore requires a database of their own for maximum customization.
 ```
 ConfigurationSection:
