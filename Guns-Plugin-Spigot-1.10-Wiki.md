@@ -10,7 +10,8 @@
    * [Settings](#settings)    
    * [Guns Configuration](#gunsconfiguration)    
    * [Projectiles Database](#projectilesdatabase)   
-   * [Particles Database](#particlesdatabase)        
+   * [Particles Database](#particlesdatabase)   
+   * [Damage Database](#damagedatabase)      
   
 #<a name="beforeyougetstarted"></a>Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
@@ -128,17 +129,23 @@ M1Garand: <-- "ConfigurationSection" <-- Must be that same as the ID.
     ID: M1Garand <-- Must be the same as the Configuration Section.
 ```
 ### Weapon Item
-`Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>` Sets the item that acts as the weapon. For example if you set the Weapon Item as `Weapon Item: 292, 1, 1, true`. Whenever you right click this item (so long as the item was obtained using the `/guns give` command), the weapon will shoot. For more information on the Weapon Item values see the `Getting Started` section, under `Item ID System`.
+`Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>`   
+Sets the item that acts as the weapon. For example if you set the Weapon Item as `Weapon Item: 292, 1, 1, true`. Whenever you right click this item (so long as the item was obtained using the `/guns give` command), the weapon will shoot. For more information on the Weapon Item values see the `Getting Started` section, under `Item ID System`.
 ### Weapon Description:
-`Weapon Description: <What ever your want>` The Weapon Description sets the text under the Weapon Items display name. The text is separated by "%" symbols, and the text also uses the "§" symbol to set the colour of the text. Whenever setting white text the symbol "§r" must be used, otherwise the text will be purple, and italicized.
+`Weapon Description: <What ever your want>`  
+The Weapon Description sets the text under the Weapon Items display name. The text is separated by "%" symbols, and the text also uses the "§" symbol to set the colour of the text. Whenever setting white text the symbol "§r" must be used, otherwise the text will be purple, and italicized.
 ### Ammo Item
-`Ammo Item: <Item ID, Item Data>` This is the item the plugin looks for whenever the gun is reloaded. Variables for the amount of items removed can be set via the `Remove Ammo Individually: <true/false>` parameter. For more information on the Ammo Item values see the `Getting Started` section, under `Item ID System`.
+`Ammo Item: <Item ID, Item Data>`  
+This is the item the plugin looks for whenever the gun is reloaded. Variables for the amount of items removed can be set via the `Remove Ammo Individually: <true/false>` parameter. For more information on the Ammo Item values see the `Getting Started` section, under `Item ID System`.
 ### Ammo Capacity
-`Ammo Capacity: <value>` The Ammo Capacity sets how many times the gun can be shot before it has to be reloaded. The gun can be forced to reload half empty, and with a half empty magazine/cartridge/clip whatever. For more information on the reloading system see the `Getting Started` section under `Reloading System`.
+`Ammo Capacity: <value>`  
+The Ammo Capacity sets how many times the gun can be shot before it has to be reloaded. The gun can be forced to reload half empty, and with a half empty magazine/cartridge/clip whatever. For more information on the reloading system see the `Getting Started` section under `Reloading System`.
 ### Remove Ammo Individually
-` Remove Ammo Individually: <true/false>` If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
+` Remove Ammo Individually: <true/false>`  
+If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
 ### Projectile Set
-`Projectile Set: <Projectile ID>` This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Projectile Set Name`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
+`Projectile Set: <Projectile ID>`  
+This parameter sets all of the data for the projectile that is shot from the weapon. The Projectile Set requires a `Projectile Set Name`(see ProjectileDatabase) from the ProjectileDatabase to obtain all the information for the gun to shoot anything. For Example.   
    
 Guns Configuration  
 ```
@@ -154,14 +161,18 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
 ### Shoot Delay
-`Shoot Delay: <ticks>` The time it takes for the gun to shoot. This parameter is measured in ticks. For AUTOMATIC guns, the best delay settings is `Shoot Delay: 3`, therefore the mechanics of the gun don't seem off. This delay is effective for AUTOMATIC, and BOLT-ACTION rifles. It is suggested that the delay not go above 5 ticks.
+`Shoot Delay: <ticks>`  
+The time it takes for the gun to shoot. This parameter is measured in ticks. For AUTOMATIC guns, the best delay settings is `Shoot Delay: 3`, therefore the mechanics of the gun don't seem off. This delay is effective for AUTOMATIC, and BOLT-ACTION rifles. It is suggested that the delay not go above 5 ticks.
 ### Reload Delay
-`Reload Delay: <ticks>` The time it takes for the gun to reload. This parameter is measured in ticks. Please note that it is recommended if custom sounds are being used, that the reload sound matches the time it takes to reload.  
+`Reload Delay: <ticks>`  
+The time it takes for the gun to reload. This parameter is measured in ticks. Please note that it is recommended if custom sounds are being used, that the reload sound matches the time it takes to reload.  
 `Amount of time it takes for the sound to complete x 20 = Reload Delay'
 ### Firearm Type
-` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` Sets the mode the gun uses. The parameters are straight foreword, however the for BOLT_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the BOLT-ACTION parameter, even though a missile launcher is not a bolt action weapon. In short the `<SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
+` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>`   
+Sets the mode the gun uses. The parameters are straight foreword, however the for BOLT_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the BOLT-ACTION parameter, even though a missile launcher is not a bolt action weapon. In short the `<SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
 ### Damage Set
-`Damage Set:<Damage Set ID>` The parameters the gun uses whenever a projectile hits the ground, or damages an entity. Requires the DamageDatabase to be linked. For example:  
+`Damage Set:<Damage Set ID>`  
+The parameters the gun uses whenever a projectile hits the ground, or damages an entity. Requires the DamageDatabase to be linked. For example:  
   
 Guns Configuration  
 ```
@@ -177,13 +188,17 @@ M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Set ID"
    //INCLUDES ALL OF THE CUSTOM DAMAGE DATA
 ``` 
 ### Automatic Reload
-`Automatic Reload:<true/false>` If set to true when the last round is fired the gun will automatically reload. The weapon can still be manually reloaded so long as that the gun still has some ammo left. To reload manually press your drop key, most commonly [Q]. If set to false, when the last round is fired, the drop key must be pressed to reload the gun manually.
+`Automatic Reload:<true/false>`  
+If set to true when the last round is fired the gun will automatically reload. The weapon can still be manually reloaded so long as that the gun still has some ammo left. To reload manually press your drop key, most commonly [Q]. If set to false, when the last round is fired, the drop key must be pressed to reload the gun manually.
 ### Right Click to Shoot
-`Right Click to Shoot: <true/false>` If set to true, whenever the player right clicks the gun will shoot, dan left clicking will trigger the secondary functions. If set to false, whenever the player left clicks the weapon will shoot, and right clicking will trigger secondary functions.
+`Right Click to Shoot: <true/false>`  
+If set to true, whenever the player right clicks the gun will shoot, dan left clicking will trigger the secondary functions. If set to false, whenever the player left clicks the weapon will shoot, and right clicking will trigger secondary functions.
 ### Jamming
-`Jamming: <true/false>,<value>` When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
+`Jamming: <true/false>,<value>`  
+When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
 ### Shift Weapon Drop
-`Shift Weapon Drop: <true/false>`If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
+`Shift Weapon Drop: <true/false>`  
+If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
 ##<a name="projectilesdatabase"></a>Projectiles Database
 This configuration component, is what sets the data, and how each projectile functions when being shot form any sort of weapon. This component must be linked to the GunsConfiguration, and is optional for the AttachmentsConfiguration.
 ```
@@ -201,7 +216,8 @@ ConfigurationSection:
   Entity Hit Sound: <sound>, <volume>, <pitch>
 ```
 ### Projectile Set Name
-`Projectile Set Name: <Projectile ID>` This is the value that is used to link the projectile set with one of the guns in the Guns Configuration. The information gathered from this config links to one of the guns specified in the Guns Configuration. For example:
+`Projectile Set Name: <Projectile ID>`  
+This is the value that is used to link the projectile set with one of the guns in the Guns Configuration. The information gathered from this config links to one of the guns specified in the Guns Configuration. For example:
 ```
 M1Garand:  
   Ammo Parameters:
@@ -215,7 +231,8 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
 ### Projectile Type
-`Projectile Type: <Projectile Type>` Sets what the projectile is going to be once shot from any sort of weapon. The value specified in this parameter will be what is shot from the weapon. Only specific projectiles can be used with this plugin, as others will return an error. These projectiles include: 
+`Projectile Type: <Projectile Type>`  
+Sets what the projectile is going to be once shot from any sort of weapon. The value specified in this parameter will be what is shot from the weapon. Only specific projectiles can be used with this plugin, as others will return an error. These projectiles include: 
 ```
 ARROW  
 TIPPED_ARROW  
@@ -231,13 +248,17 @@ WITHER_SKULL
 SNOWBALL  
 ```
 ### Projectile Velocity
-`Projectile Velocity: <value>` Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 10 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
+`Projectile Velocity: <value>`  
+Sets the speed of the projectile when shot. The higher the value the greater the speed. Any value greater than 10 will result in a rendering issue, where the projectile appears to be off course, but still hits the target. Please also not that gravity effects the projectile so the lower the speed the faster the projectile will drop to the ground.
 ### Projectile Spread
-`Projectile Spread: <value>` Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 75 will reach CSGO levels of accuracy. The greater the Projectile Velocity the less effect the projectile spread has. For example, the projectile velocity is 5, and the spread is 50. to reach the same amount of spread with a velocity of 10, the projectile spread must be 100
+`Projectile Spread: <value>`  
+Sets how wide the projectile is off target. The greater the value the more the projectile will spread. Any value greater than 75 will reach CSGO levels of accuracy. The greater the Projectile Velocity the less effect the projectile spread has. For example, the projectile velocity is 5, and the spread is 50. to reach the same amount of spread with a velocity of 10, the projectile spread must be 100
 ### Projectile Amount
-`Projectile Amount: <value>` This parameter sets how many projectile are shot at once. The greater the value the more projectile are shot. For example if the value is 8, whenever the weapon is fired, 8 projectile will be shot, achieving a shotgun effect. This value does not effect how much ammo is removed. No matter the value only one round/bullet will be removed.
+`Projectile Amount: <value>`  
+This parameter sets how many projectile are shot at once. The greater the value the more projectile are shot. For example if the value is 8, whenever the weapon is fired, 8 projectile will be shot, achieving a shotgun effect. This value does not effect how much ammo is removed. No matter the value only one round/bullet will be removed.
 ###  Projectile Trail
-`Particle Trail:<true/false>,<Particle ID>` If set to true a trail of particles will be created behind the projectile. This requires a ConfigurationSection from the ParticlesDatabase to be linked. Particles are spawned one every tick, this parameter cannot be changed yet. For example:
+`Particle Trail:<true/false>,<Particle ID>`  
+If set to true a trail of particles will be created behind the projectile. This requires a ConfigurationSection from the ParticlesDatabase to be linked. Particles are spawned one every tick, this parameter cannot be changed yet. For example:
 Projectiles Database  
 ```
 M1GarandBullet:
@@ -251,15 +272,20 @@ M1GarandTrail: <-- "ConfigurationSection" <-- Equal to the "Effect ID"
   Effect ID: M1GarandTrail <-- Equal to the "ConfigurationSection".
 ```
 ### Remove Arrow on Hit
-`Remove Arrow on Hit: <true/false>` If the projectile is an arrow, and this parameter is set to true, the arrow will be removed once it hits the ground.
+`Remove Arrow on Hit: <true/false>`  
+If the projectile is an arrow, and this parameter is set to true, the arrow will be removed once it hits the ground.
 ### Projectile Bounce
-`Projectile Bounce: <true/false>` If set to true, the projectile will have a chance of bouncing off its target. This only works for `ARROW, TIPPED_ARROW, and SPECTRAL_ARROWs`.
+`Projectile Bounce: <true/false>`  
+If set to true, the projectile will have a chance of bouncing off its target. This only works for `ARROW, TIPPED_ARROW, and SPECTRAL_ARROWs`.
 ### Cancel Enderpearl Teleport
-`Cancel Enderpearl Teleport: <true/false>` If the projectile being used is an Enderpearl, and this parameter is set to true, the enderpearl will not teleport the player once it lands.
+`Cancel Enderpearl Teleport: <true/false>`  
+If the projectile being used is an Enderpearl, and this parameter is set to true, the enderpearl will not teleport the player once it lands.
 ### Cancel Egg Spawn
-`Cancel Egg Spawn: <true/false>` If set to true, and the projectile is an Egg, the egg will not hatch once it hits the ground.
+`Cancel Egg Spawn: <true/false>`  
+If set to true, and the projectile is an Egg, the egg will not hatch once it hits the ground.
 ### Entity Hit Sound
-`Entity Hit Sound: <sound>, <volume>, <pitch>` The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
+`Entity Hit Sound: <sound>, <volume>, <pitch>`  
+The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
 ##<a name="particlesdatabase"></a>Particles Database
 This component set all of the data the plugin uses to spawn particles, wherever needed. Particles in spigot have gotten more advanced, than its bucket predecessor and therefore requires a database of their own for maximum customization.
 ```
@@ -271,7 +297,8 @@ ConfigurationSection:
   Block Data: <value>
 ```
 ### Effect ID
-`Effect ID: ParticleSetID` This is the value the plugin looks for whenever the particles option is called. This option requires linking configuration files. Once linked the plugin will retrieve the rest of the data from the configuration section. For example:
+`Effect ID: ParticleSetID`  
+This is the value the plugin looks for whenever the particles option is called. This option requires linking configuration files. Once linked the plugin will retrieve the rest of the data from the configuration section. For example:
 
 Projectiles Database
 ```
@@ -318,6 +345,70 @@ Particles:
 ```
 Sets the amount of particles that are spawned in at once. This parameter may increase lag.
 ### Block ID
-`Block ID: <value>` If the ParticleName in one of the Particles list is set to BLOCK_DUST, the particle will take up the block represented by the Block ID, for example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, the particles will retain the texture of Oak Logs, and look like an Oak Log has been broken.
+`Block ID: <value>`  
+If the ParticleName in one of the Particles list is set to BLOCK_DUST, the particle will take up the block represented by the Block ID, for example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, the particles will retain the texture of Oak Logs, and look like an Oak Log has been broken.
 ### Block Data
-`Block Data: <value>` This parameter adds a data value to the the BLOCK_DUST effect where if the Block ID parameter contains a value the block data will add a sub value. For example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, and The Block Data is set to 1, the particles will not retain the texture of Oak Logs (ID 17: Data 0), but will retain  the texture of Spruce Logs (ID 17: Data 1).
+`Block Data: <value>`  
+This parameter adds a data value to the the BLOCK_DUST effect where if the Block ID parameter contains a value the block data will add a sub value. For example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, and The Block Data is set to 1, the particles will not retain the texture of Oak Logs (ID 17: Data 0), but will retain  the texture of Spruce Logs (ID 17: Data 1).
+##<a name="damagedatabase"></a>Damage Database
+This configuration file set all of the events that occur then the projectile hits the ground or an entity. Multiple instances can be triggered when the projectile hits, allowing for maximum customization of the plugin. The data is gathered whenever any projectile from the gun hits something, no matter how many projectiles hit, the game will run the data for each projectile. This can cause some major lag if the events are too resource intensive.
+```
+ConfigurationSection:
+  Set Parameters:
+    Name: <DamageSetName>
+    Set ID:<DamageSetID>
+    Damage: 3
+    Repeat Effects: <true/false>, <ticks>, <ticks>
+    Delay Effects: <true/false>, <Delay>
+    Use Effect Radius: <true/false>, <Radius>
+    Experience Gained: <true/false>, <value>
+  Potions Parameters:
+    Potion Effects: <true/false>
+    Potions:
+    - <PotionEffectType>, <ticks>, <value>
+  Particle Parameters:
+    Particle Effects: <true/false>
+    Particles: <ParticleSetID>
+  Explosive Parameters:
+    Explosive: <true/false>
+    Explosive Size: <value>
+    Incendiary: <true/false>
+    Block Damage: <true/false>
+  Set Block Parameters:
+    Set Block: <true/false>
+    Block Type: <ItemID>, <ItemData>
+    Remove Blocks: <true/false>,<ticks>
+  Firework Parameters:
+    Firework: <true/false>, <FireworkType>, <FireworkTrail>, <DetonateOnSpawn>, <LaunchOnHit>
+    Firework Colors:
+    - <colour>
+    - <colour>
+  Lightning Parameters:
+    Strike Lightning: <true/false>
+    Silent: <true/false>
+    Does Damage: <true/false>
+```
+### Name
+`Name: <DamageSetName>`  
+Sets the name of the damage set.
+### Set ID
+`Set ID:<DamageSetID>`  
+This is the value that is used to link the projectile set with one of the guns in the Guns Configuration. The information gathered from this config links to one of the guns specified in the Guns Configuration. For example:
+```
+M1Garand:  
+  Weapon Operation:
+    Damage Set: M1GarandDamage <-- MUST be equal to the "Projectile Set Name" 
+    //INCLUDES THE REST OF THE GUN DATA
+```
+Damage Database  
+```
+M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name"  
+   Set Name: M1GarandDamage <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
+``` 
+### Damage
+`Damage: <value>`  
+Replacing the value sets how much damage an entity will take when hit by a projectile. The value is measured in half hearts whereas if the value is set to 1, only half a heart will be removed, if the value is set to 2, a full heart will be removed. A player without armour will contain 20 values of health.
+### Repeat Effects
+` Repeat Effects: <true/false>, <Duration>, <Delay>`  
+Repeat effects if set to true, will cause the plugin to trigger the hit events repeatedly until the duration is met. The duration sets how many times the event will repeat until it will stop. The delay sets the time difference between each time the event is triggered, and is measured in ticks. For example a duration of 5, with a delay of 20 will repeat the event 5 times every 20 seconds.
