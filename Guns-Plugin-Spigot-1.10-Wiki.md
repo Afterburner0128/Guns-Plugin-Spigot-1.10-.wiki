@@ -412,3 +412,27 @@ Replacing the value sets how much damage an entity will take when hit by a proje
 ### Repeat Effects
 ` Repeat Effects: <true/false>, <Duration>, <Delay>`  
 Repeat effects if set to true, will cause the plugin to trigger the hit events repeatedly until the duration is met. The duration sets how many times the event will repeat until it will stop. The delay sets the time difference between each time the event is triggered, and is measured in ticks. For example a duration of 5, with a delay of 20 will repeat the event 5 times every 20 seconds.
+### Delay Effects
+`Delay Effects: <true/false>, <Delay>`  
+Setting the value to true, will force the projectile event to wait before it is fired. the delay is measured in ticks, and also works with `Repeat Effects` whereas after the delay is complete all other parameters will run normally. 
+### Use Effect Radius
+`Use Effect Radius: <true/false>, <Radius>`  
+The effect radius will effect all entities with any of the projectile hit events within a specific radius. For example if the radius is set to 5, and `Explosive: true` all entities within that 5 block radius will explode.
+### Experience Gained
+`Experience Gained: <true/false>, <value>`  
+This sets the amount of experience the player will receive when an entity is hit. The player will receive experience even though that entity is not dead.
+### Potion Effects
+`Potion Effects: <true/false>`  
+Allows the plugin to effect hit/nearby entities with any potion effect set int the `Potions:` parameter. If set to false, any potion effects in the `Potions:` parameter will not register.
+### Potions
+```
+Potions:
+    - <PotionEffectType>, <ticks>, <value>
+```
+The potions field calls for all the potions listed, and affects nearby/hit entities with the `Potion Effects:` parameter. If the `Potion Effects:` parameter is set to false none of these potions will be registered. This list style system allows the user to create as many potion effects as the user likes, each containing their own set values for maximum customization. Potion effects do not create any form of lag, unlike their particle counterparts. If potion effects do create lag, please let me know.
+### Potion Effect Type
+```
+Potions:
+    - <PotionEffectType>, <ticks>, <value>
+```
+This field sets the potion effect the game will look for when looping through the list of potions. The name must be in all capital letters, and is derived from the spigot `PotionEffectType` enumeration. The name of the potion effect is set in this field. If the name is unrealizable, the plugin will return an error. List of potion effects: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html For a cool potion effect which acts as the best hit marker substitute, add this to your potions list `- GLOWING, 5, 1`. This will cause the entity to glow for a brief time, indicating you have hit the target, however `Effect Radius` must be set to false.
