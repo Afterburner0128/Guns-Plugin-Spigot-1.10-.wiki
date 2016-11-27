@@ -368,7 +368,7 @@ ConfigurationSection:
     - <PotionEffectType>, <ticks>, <value>
   Particle Parameters:
     Particle Effects: <true/false>
-    Particles: <ParticleSetID>
+    Particles: <Effect ID>
   Explosive Parameters:
     Explosive: <true/false>
     Explosive Size: <value>
@@ -435,4 +435,34 @@ The potions field calls for all the potions listed, and affects nearby/hit entit
 Potions:
     - <PotionEffectType>, <ticks>, <value>
 ```
-This field sets the potion effect the game will look for when looping through the list of potions. The name must be in all capital letters, and is derived from the spigot `PotionEffectType` enumeration. The name of the potion effect is set in this field. If the name is unrealizable, the plugin will return an error. List of potion effects: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html For a cool potion effect which acts as the best hit marker substitute, add this to your potions list `- GLOWING, 5, 1`. This will cause the entity to glow for a brief time, indicating you have hit the target, however `Effect Radius` must be set to false.
+This field sets the potion effect the game will look for when looping through the list of potions. The name must be in all capital letters, and is derived from the spigot `PotionEffectType` enumeration. The name of the potion effect is set in this field. If the name is unrealizable, the plugin will return an error. List of potion effects: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html For a cool potion effect which acts as the best hit marker substitute, add this to your potions list `- GLOWING, 5, 1`. This will cause the entity to glow for a brief time, indicating you have hit the target, however `Effect Radius` must be set to false. The variable ticks represents how long the effect lasts whereas 1 tick is equal to 1/20th of a second. The value represents the strength of the potion.
+### Particle Effects
+`Particle Effects: false` If set to true, the plugin will run particle effects when the projectile hits, or the damage events are run. Otherwise the plugin will not run particle effects.
+### Particles
+`Particles: <Effect ID>`   
+This requires linking configuration files, and is retrieved from the particles database. The `Effect ID` of the particles database. For example:
+Damage Database
+```
+M1GarandDamage:  
+  Particle Paramaters:
+    Particles: M1GarandParticles <-- MUST be equal to the "Effect ID" 
+    //INCLUDES THE REST OF THE DAMAGE DATA
+```
+Particles Database  
+```
+M1GarandParticles: <-- "ConfigurationSection" <-- Equal to the "Effect ID"  
+   Effect ID: M1GarandDamage <-- Equal to the "ConfigurationSection" name.
+   //INCLUDES ALL OF THE CUSTOM PARTICLE DATA
+``` 
+### Explosive
+`Explosive: <true/false>`   
+Allows the projectile will explode on impact.
+### Explosive Size
+`Explosive Size: <value>`   
+Sets the size, and strength of the explosion, whereas the size, or blast radius in measured with a radius of blocks.
+### Incendiary
+`Incendiary: <true/false>`   
+If set to true, the explosion will produce fire, around the exploded area.
+### Block Damage
+`Block Damage: <true/false>`   
+If set to true, the explosion will break blocks.
