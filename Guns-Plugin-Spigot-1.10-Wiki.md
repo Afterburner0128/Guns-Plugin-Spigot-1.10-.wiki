@@ -381,8 +381,8 @@ ConfigurationSection:
   Firework Parameters:
     Firework: <true/false>, <FireworkType>, <FireworkTrail>, <DetonateOnSpawn>, <LaunchOnHit>
     Firework Colors:
-    - <colour>
-    - <colour>
+    - <Colour>
+    - <Colour>
   Lightning Parameters:
     Strike Lightning: <true/false>
     Silent: <true/false>
@@ -466,3 +466,21 @@ If set to true, the explosion will produce fire, around the exploded area.
 ### Block Damage
 `Block Damage: <true/false>`   
 If set to true, the explosion will break blocks.
+### Firework
+`Firework: <true/false>, <FireworkType>, <FireworkTrail>, <DetonateOnSpawn>, <LaunchOnHit>`   
+The first parameter enables fireworks to explode whenever the projectile hits anything. The second parameter sets the type of explosion the firework will generate, the type is relative to the spigot firework type enum: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/FireworkEffect.Type.html. Setting the firework trail to true, or false allows the firework to produce a particle trail behind it. `DetonateOnSpawn` will force the firework to explode once spawned. The last parameter sets the firework launch event. If the `LaunchOnHit` it set to true, the firework will only trigger if the projectile hits an entity. If set to false the firework will trigger whenever it hits anything. However if this parameter is set to false, and the projectile hits an entity, two fireworks will be launched. One at the hit entities location, and the other at the projectiles last known location.
+### Firework Colours
+```
+Firework Colors:
+- <Colour>
+```
+This sets the colour of the launched firework. There can be multiple colours. All colours must derive from the spigot colours enumeration. https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Color.html
+### Strike Lightning
+`Strike Lightning: <true/false>`   
+If set to true the plugin will strike lightning whenever a projectile hits an entity.
+### Silent
+`Silent: <true/false>`   
+*Effect Does Not Work*
+### Does Damage
+`Does Damage: <true/false>`   
+*Effect Does Not Work*
