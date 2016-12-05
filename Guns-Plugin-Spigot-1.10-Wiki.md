@@ -11,7 +11,8 @@
    * [Guns Configuration](#gunsconfiguration)    
    * [Projectiles Database](#projectilesdatabase)   
    * [Particles Database](#particlesdatabase)   
-   * [Damage Database](#damagedatabase)      
+   * [Damage Database](#damagedatabase)     
+   * [Crafting Database](#craftingdatabase)    
   
 #<a name="beforeyougetstarted"></a>Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
@@ -357,10 +358,10 @@ ConfigurationSection:
   Set Parameters:
     Name: <DamageSetName>
     Set ID:<DamageSetID>
-    Damage: 3
+    Damage: <value>
     Repeat Effects: <true/false>, <ticks>, <ticks>
     Delay Effects: <true/false>, <Delay>
-    Use Effect Radius: <true/false>, <Radius>
+    Use Effect Radius: <true/false>, <RadiusX>, <RadiusY>, <RadiusZ>
     Experience Gained: <true/false>, <value>
   Potions Parameters:
     Potion Effects: <true/false>
@@ -377,7 +378,9 @@ ConfigurationSection:
   Set Block Parameters:
     Set Block: <true/false>
     Block Type: <ItemID>, <ItemData>
-    Remove Blocks: <true/false>,<ticks>
+    Remove Blocks: <true/false>, <Delay>, <Speed>
+    Effect Shape:<Shape>
+    Hollow: <true/false>
   Firework Parameters:
     Firework: <true/false>, <FireworkType>, <FireworkTrail>, <DetonateOnSpawn>, <LaunchOnHit>
     Firework Colors:
@@ -385,8 +388,6 @@ ConfigurationSection:
     - <Colour>
   Lightning Parameters:
     Strike Lightning: <true/false>
-    Silent: <true/false>
-    Does Damage: <true/false>
 ```
 ### Name
 `Name: <DamageSetName>`  
@@ -416,8 +417,8 @@ Repeat effects if set to true, will cause the plugin to trigger the hit events r
 `Delay Effects: <true/false>, <Delay>`  
 Setting the value to true, will force the projectile event to wait before it is fired. the delay is measured in ticks, and also works with `Repeat Effects` whereas after the delay is complete all other parameters will run normally. 
 ### Use Effect Radius
-`Use Effect Radius: <true/false>, <Radius>`  
-The effect radius will effect all entities with any of the projectile hit events within a specific radius. For example if the radius is set to 5, and `Explosive: true` all entities within that 5 block radius will explode.
+`Use Effect Radius: <true/false>, <RadiusX>, <RadiusY>, <RadiusZ>`  
+The effect radius will effect all entities with any of the projectile hit events within a specific radius. For example if the radius is set to 5, and `Explosive: true` all entities within that 5 block radius will explode. Each variable controls how tall, and wide the radius is set. This is not adjacent to the players direction, but the games coordinates.
 ### Experience Gained
 `Experience Gained: <true/false>, <value>`  
 This sets the amount of experience the player will receive when an entity is hit. The player will receive experience even though that entity is not dead.
@@ -465,7 +466,22 @@ Sets the size, and strength of the explosion, whereas the size, or blast radius 
 If set to true, the explosion will produce fire, around the exploded area.
 ### Block Damage
 `Block Damage: <true/false>`   
-If set to true, the explosion will break blocks.
+If set to true, the explosion will break blocks.v
+### Set Block
+`Set Block: <true/false>`   
+This places a set of blocks where the projectile lands. The shape, size and the type of block can all be customized, this parameter is not compatible with `Repeat Effects`, and is overridden when `Repeat Effects` is enabled. If the parameter is to function it is advised that `Repeat Effects` be turned off. This parameter was developed to produce smoke grenades whereas the block would be set to a portal block, and that would affect the player as they walked through a sphere of portal blocks. The radius, or size of the structure is set by the `Effect Radius`.
+### Block Type
+`Block Type: <ItemID>, <ItemData>`   
+Sets the type of block generated when the event is fired. All values are to be numerical. The `ItemID` sets what type of block is to be generated, and the `ItemData` sets the subtype of item to be generated. For example if the `ItemID` is set to 35 [Wool], and the `ItemData` is set to 1 the plugin will generate a structure comprised of orange wool.
+### Remove Blocks
+`Remove Blocks: <true/false>, <Delay>, <Speed>`   
+If set to true the plugin will slowly remove the block generated, and return the area back to what it previously was. The delay sets how long the structure stays before it will begin to degenerate, and the speed sets how fast the structure degenerates. Both are measured in ticks, the greater the delay the longer it takes before the structure degenerated. The greater the speed, the longer it takes for the structure to completely despawn. 
+### Effect Shape
+`Effect Shape: <Shape>`   
+This sets the shape of the structure what will be generated. So far there are two shapes that can be generated. This is the `SQUARE`, and the `CIRCLE`. Both values must be printed exactly as specified. For example `Effect Shape: CIRCLE`.
+### Hollow
+`Hollow: <true/false>`   
+*Does not work*
 ### Firework
 `Firework: <true/false>, <FireworkType>, <FireworkTrail>, <DetonateOnSpawn>, <LaunchOnHit>`   
 The first parameter enables fireworks to explode whenever the projectile hits anything. The second parameter sets the type of explosion the firework will generate, the type is relative to the spigot firework type enum: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/FireworkEffect.Type.html. Setting the firework trail to true, or false allows the firework to produce a particle trail behind it. `DetonateOnSpawn` will force the firework to explode once spawned. The last parameter sets the firework launch event. If the `LaunchOnHit` it set to true, the firework will only trigger if the projectile hits an entity. If set to false the firework will trigger whenever it hits anything. However if this parameter is set to false, and the projectile hits an entity, two fireworks will be launched. One at the hit entities location, and the other at the projectiles last known location.
@@ -478,9 +494,16 @@ This sets the colour of the launched firework. There can be multiple colours. Al
 ### Strike Lightning
 `Strike Lightning: <true/false>`   
 If set to true the plugin will strike lightning whenever a projectile hits an entity.
-### Silent
-`Silent: <true/false>`   
-*Effect Does Not Work*
-### Does Damage
-`Does Damage: <true/false>`   
-*Effect Does Not Work*
+##<a name="craftingdatabase"></a>Crafting Database
+This configuration sets allows the user to craft any weapon within the `Guns Configuration`, or the `Grenades Configuration`. In order for this config to be read by the plugin, it has to be linked with one of the configs specified above. This config requires some knowledge on how Minecraft created crafting recipes, therefore a tutorial on Bukkit/Spigot crafting recipes may be necessary.
+```
+Configuration Section:
+  Crafting Name: <RecipeName>
+  ID: <RecipeID> 
+  Item Abbreviations:
+  - <ItemID>, <ItemData>, <Abbreviation>
+  Item Amount: <Amount>
+  Crafting Row 1: <Abbreviations>
+  Crafting Row 2: <Abbreviations>
+  Crafting Row 3: <Abbreviations>
+```
