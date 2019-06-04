@@ -6,6 +6,7 @@
    * [Sound Parameters](#soundparameters) 
    * [Linking Configuration Files](#linkingconfigurationfiles)
    * [Reloading System](#reloadingsystem)   
+   * [Select Fire System](#selectfiresystem)   
 * [Configuration Files](#configurationfiles) 
    * [Settings](#settings)    
    * [Guns Configuration](#gunsconfiguration)    
@@ -13,18 +14,19 @@
    * [Particles Database](#particlesdatabase)   
    * [Damage Database](#damagedatabase)     
    * [Crafting Database](#craftingdatabase)    
-  
-#<a name="beforeyougetstarted"></a>Before You Get Started
+* [Examples](#examples) 
+
+# <a name="beforeyougetstarted"></a>Before You Get Started
 This guns plugin uses a series of customizable YAML Configuration files to change, and customize a series of weapon parameters, to create the desired weapon of choice. Operation is fairly simple, however it does require knowledge of what each configuration file, and parameter of that configuration file consists of and does.
-##<a name="commands"></a>Commands
+## <a name="commands"></a>Commands
 `/guns give <WeaponID>` Gives the player a the weapon specified by the ID.
 `/guns list` Shows the player all the possible weapons they can retrieve.
-##<a name="itemidsystem"></a>Item ID System
+## <a name="itemidsystem"></a>Item ID System
 Item ID's are numerical values the game uses to determine which block is which. Item ID's also contain their data, or subitem value, how many items the game will give you, and if the item is breakable or not. Item ID's are set in this format: Item ID, Item Data, Item Amount, Unbreakable <true/false>. When setting the data value, if the item doesn't have a data value other than one, the data value will be ignored, and will return a value of 0. If the item has a durability bar, the item will be damaged to the extent of the data value (for example if an item has a durability of 60 hits, and the data value is equal to 1, the game will provide an item with a durability of 59). This is very useful for 3D resource packs, that have different item models for each durability value, these are called Item Predicates. When using an item with a durability bar, and setting a data value, the unbreakable setting must be set to true.
-##<a name="soundparameters"></a>Sound Parameters
+## <a name="soundparameters"></a>Sound Parameters
 Sounds are always in this format `Sound:<sound>, <volume>, <pitch>`. the standard volume and pitch are set to one. This will make the sound as if it was coming straight from the audio file. The sound used is defined by the spigot docs, and each sound must equal that as stated in the spigot docs, if any different the plugin will not recognize the sound.  
 https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html
-##<a name="linkingconfigurationfiles"></a>Linking Configuration Files
+## <a name="linkingconfigurationfiles"></a>Linking Configuration Files
 This plugin uses several configuration files in order for every aspect of the weapon to function. Configuration files are linked by setting the ID of the configuration to that where it is required. This tells the plugin to search for the information in that section of the file.
 
 Guns Configuration  
@@ -42,12 +44,14 @@ M1GarandBullet: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
    Projectile Set Name: M1GarandBullet <-- Equal to the "ConfigurationSection" name.
    //INCLUDES ALL OF THE CUSTOM PROJECTILE DATA
 ``` 
-##<a name="reloadingsystem"></a>Reloading System
+## <a name="reloadingsystem"></a>Reloading System
 A gun can be reloaded whenever the player wants, usually when reloading the gun is out of ammo, and more ammo is required. The gun will not do anything if the player does not have the `Ammo Item: <Item ID, Item Data>` in their inventory. If the gun is reloaded while it still has ammo left the gun will remove all the ammo remaining in the gun, and create a new item storing the amount of ammo left in the gun. If the gun is reloaded again, the amount of ammo stored in the ammo item the gun had created will be added to the guns value. If the ammo item does not have a value stored in it, the gun will receive the amount of ammo it can carry. To reload press your drop key, commonly [Q]. The gun can never be dropped unless the player dies, dropping the weapon triggers a reload.
 As you can tell the "Projectile Set Name" is equal to the configuration section name "M1GarandBullet", and that name is used to identify the "Projectile Set" in the guns configuration. 
-#<a name="configurationfiles"></a>Configuration Files
+## <a name="selectfiresystem"></a>Select Fire System
+Guns can have multiple firing modes, when assigned such in the guns configuration. In order to enable select firing you must have multiple firing modes listed to the gun. In order to do this in game, try and set the gun to your off hand or left hand, default key is [F]. Because of this you can never set a gun into your off hand, however a select fire feature is much more cool anyways.
+# <a name="configurationfiles"></a>Configuration Files
 To be able to use this plugin, you need to understand how to use the configuration files. The basis of this idea is very simple, the plugin sets a bunch of parameters, and values that need to be filled with either a discrete(one or the other value), or a continuous(a range of values) variable. However the problem arises, as config files don't contain descriptions of what each value does. Here I will explain what each value does.
-##<a name="settings"></a>Settings
+## <a name="settings"></a>Settings
 This file is to set operation parameters for the whole plugin, and is not individual to one weapon, as the rest of the files are. For now the configuration only contains chat messages for weapon operation. These messages retain multiple variables, and can be configured for a different look, and feel of the plugin.
 ```
 Messages:
@@ -66,6 +70,7 @@ Varaibles:
    %WeaponName% : Retrieves the weapons display name.
    %WeaponID% : Retrieves the weapons ID.
    %MaxAmmo% : Displays the weapons max capacity.
+   %Firemode% : Displays the weapons current firing mode
    %CurrentAmmo% : Displays the amount of ammo the weapon currently holds.
  
    Beta 1.1.5 Below:
@@ -79,10 +84,10 @@ Varaibles:
    Empty Weapon: 'Run whenever the gun is reloaded, but the player does have ammo in inventory' [%WeaponName%, %MaxAmmo%, %CurrentAmmo%]
    Weapon Jammed: 'Run whenever the weapon has jammed see "Guns Configuration", under "Jamming"' [%WeaponName%]
    Reloading Message: 'Run whenever the player reloads the weapon (Is triggered before the reload delay)' [%WeaponName%, %MaxAmmo%]
-   Received Weapon: 'Run whenever the player receives a weapon via command line' [%GunName%, %GunID%]
-   Ammo Item Display: 'The display name of the ammo item if "GunsConfiguration", under "RemoveAmmoIndividually" is set to false' [%GunName%, %AmmoAmount%]
+   Received Weapon: 'Run whenever the player receives a weapon via command line' [%WeaponName%, %WeaponID%]
+   Ammo Item Display: 'The display name of the ammo item if "GunsConfiguration", under "RemoveAmmoIndividually" is set to false' [%WeaponName%, %MaxAmmo%, %CurrentAmmo%]
 ```
-##<a name="gunsconfiguration"></a>Guns Configuration 
+## <a name="gunsconfiguration"></a>Guns Configuration 
 This configuration is where you store all of the data for your guns. Think of it as the core component that all the other parameters connect to, sort of like a motherboard. Multiple configurations have to connect to this configuration in order for the plugin to function properly. 
 ```
 ConfigurationSection:
@@ -90,7 +95,7 @@ ConfigurationSection:
     Name: <Weapon Name>
     ID: <WeaponID>
     Weapon Item: <Item ID, Item Data, Item Amount, Unbreakable<true/false>>
-    Weapon Description: <Line1%Line2%Line3%And so forth>
+    Weapon Description: <Line1,Line2,Line3,And so forth>
   Ammunition Parameters:
     Ammo Item: <Item ID, Item Data>
     Ammo Capacity: <value>
@@ -100,7 +105,7 @@ ConfigurationSection:
     Attachment: <true/false>, <Attachment ID>
     Shoot Delay: <ticks>
     Reload Delay: <ticks>
-    Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>
+    Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/MANUAL-ACTION,BURST,SAFE>
     Damage Set:<Damage Set ID>
     Automatic Reload:<true/false>
     Right Click to Shoot: <true/false>
@@ -169,8 +174,8 @@ The time it takes for the gun to shoot. This parameter is measured in ticks. For
 The time it takes for the gun to reload. This parameter is measured in ticks. Please note that it is recommended if custom sounds are being used, that the reload sound matches the time it takes to reload.  
 `Amount of time it takes for the sound to complete x 20 = Reload Delay'
 ### Firearm Type
-` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>`   
-Sets the mode the gun uses. The parameters are straight foreword, however the for BOLT_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the BOLT-ACTION parameter, even though a missile launcher is not a bolt action weapon. In short the `<SEMI-AUTOMATIC/AUTOMATIC/BOLT-ACTION>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
+` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/MANUAL-ACTION,BURST,SAFE>`   
+Sets the mode the gun uses. You can have multiple firing types with variables spaced with a comma. This will enable the select fire setting. The parameters are straight foreword, however the for MANUAL_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the MANUAL-ACTION parameter. In short the `<SEMI-AUTOMATIC/AUTOMATIC/MANUAL-ACTION,BURST,SAFE>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
 ### Damage Set
 `Damage Set:<Damage Set ID>`  
 The parameters the gun uses whenever a projectile hits the ground, or damages an entity. Requires the DamageDatabase to be linked. For example:  
@@ -200,7 +205,7 @@ When the gun jams it cannot be used any longer, and must be replaced by an other
 ### Shift Weapon Drop
 `Shift Weapon Drop: <true/false>`  
 If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
-##<a name="projectilesdatabase"></a>Projectiles Database
+## <a name="projectilesdatabase"></a>Projectiles Database
 This configuration component, is what sets the data, and how each projectile functions when being shot form any sort of weapon. This component must be linked to the GunsConfiguration, and is optional for the AttachmentsConfiguration.
 ```
 ConfigurationSection:
@@ -287,7 +292,7 @@ If set to true, and the projectile is an Egg, the egg will not hatch once it hit
 ### Entity Hit Sound
 `Entity Hit Sound: <sound>, <volume>, <pitch>`  
 The sound that is played if the projectile hits an entity. (I wish could add hit markers instead).
-##<a name="particlesdatabase"></a>Particles Database
+## <a name="particlesdatabase"></a>Particles Database
 This component set all of the data the plugin uses to spawn particles, wherever needed. Particles in spigot have gotten more advanced, than its bucket predecessor and therefore requires a database of their own for maximum customization.
 ```
 ConfigurationSection:
@@ -351,7 +356,7 @@ If the ParticleName in one of the Particles list is set to BLOCK_DUST, the parti
 ### Block Data
 `Block Data: <value>`  
 This parameter adds a data value to the the BLOCK_DUST effect where if the Block ID parameter contains a value the block data will add a sub value. For example if the ParticleName is set to BLOCK_DUST, and the Block ID is set to 17, and The Block Data is set to 1, the particles will not retain the texture of Oak Logs (ID 17: Data 0), but will retain  the texture of Spruce Logs (ID 17: Data 1).
-##<a name="damagedatabase"></a>Damage Database
+## <a name="damagedatabase"></a>Damage Database
 This configuration file set all of the events that occur then the projectile hits the ground or an entity. Multiple instances can be triggered when the projectile hits, allowing for maximum customization of the plugin. The data is gathered whenever any projectile from the gun hits something, no matter how many projectiles hit, the game will run the data for each projectile. This can cause some major lag if the events are too resource intensive.
 ```
 ConfigurationSection:
@@ -359,6 +364,7 @@ ConfigurationSection:
     Name: <DamageSetName>
     Set ID:<DamageSetID>
     Damage: <value>
+    Headshot Modifier: <value>
     Repeat Effects: <true/false>, <ticks>, <ticks>
     Delay Effects: <true/false>, <Delay>
     Use Effect Radius: <true/false>, <RadiusX>, <RadiusY>, <RadiusZ>
@@ -410,6 +416,9 @@ M1GarandDamage: <-- "ConfigurationSection" <-- Equal to the "Projectile Set Name
 ### Damage
 `Damage: <value>`  
 Replacing the value sets how much damage an entity will take when hit by a projectile. The value is measured in half hearts whereas if the value is set to 1, only half a heart will be removed, if the value is set to 2, a full heart will be removed. A player without armour will contain 20 values of health.
+### Headshot Modifier
+`Headshot Modifier: <value>`  
+Takes the damage value and multiplies it by the modifier value whenever the projectile hits the head of a target. This system is setup for players, however when non player entity is hit, depending on the height of that entity, the modifier will ether always be applies, or is never applied.
 ### Repeat Effects
 ` Repeat Effects: <true/false>, <Duration>, <Delay>`  
 Repeat effects if set to true, will cause the plugin to trigger the hit events repeatedly until the duration is met. The duration sets how many times the event will repeat until it will stop. The delay sets the time difference between each time the event is triggered, and is measured in ticks. For example a duration of 5, with a delay of 20 will repeat the event 5 times every 20 seconds.
@@ -494,7 +503,7 @@ This sets the colour of the launched firework. There can be multiple colours. Al
 ### Strike Lightning
 `Strike Lightning: <true/false>`   
 If set to true the plugin will strike lightning whenever a projectile hits an entity.
-##<a name="craftingdatabase"></a>Crafting Database
+## <a name="craftingdatabase"></a>Crafting Database
 This configuration sets allows the user to craft any weapon within the `Guns Configuration`, or the `Grenades Configuration`. In order for this config to be read by the plugin, it has to be linked with one of the configs specified above. This config requires some knowledge on how Minecraft created crafting recipes, therefore a tutorial on Bukkit/Spigot crafting recipes may be necessary.
 ```
 Configuration Section:
@@ -506,4 +515,673 @@ Configuration Section:
   Crafting Row 1: <Abbreviations>
   Crafting Row 2: <Abbreviations>
   Crafting Row 3: <Abbreviations>
+```
+
+## <a name="examples"></a>Examples:
+Copy these examples into their respective files to test features and functions!
+
+Settings.yml
+```
+Permissions:
+  Require Command Permissions: true
+  Command Permission: guns.commands.use
+Messages:
+  Shoot Message: §6§l%WeaponName% §6§l[§b§l%Firemode%§6§l] [§b§l%AmmoAmount%§6§l/§b§l%MaxAmmo%§6§l]
+  Out of Ammo: §6§l%WeaponName% §6§l[§b§l%Firemode%§6§l] [§4§lOUT OF AMMO§6§l]
+  Empty Weapon: §6§l%WeaponName% §6§l[§b§l%Firemode%§6§l] [§4§lWEAPON EMPTY§6§l]
+  Weapon Jammed: §6§l%WeaponName% §6§l[§4§lJAMMED§6§l]
+  Weapon Safe: §6§l%WeaponName% §6§l[§b§lSAFE§6§l]
+  Reloading Message: §6§l%WeaponName% §6§l[§a§lRELOADING§6§l]
+  Received Weapon: §eYou have recieved the %WeaponID%, %WeaponName%
+  Ammo Item Display: §r%WeaponName%§r Ammo «%AmmoAmount%/%MaxAmmo%»
+  Permissions:
+    Weapon Use: §cYou lack the required permissions to use this weapon.
+```
+GunsDatabase.yml
+```
+M1Garand:
+  Item Parameters:
+    Name: §eM1 Garand
+    ID: M1Garand
+    Weapon Item: CROSSBOW, 1, 1, true
+    Weapon Description: '§aStandard U.S Infantry Rifle During,§aWW2 and the Korean
+      War.,§cADMIN WEAPON ONLY, ,§aCaliber: §e7.62 x 56 NATO,§aWeapon Capacity: §e8
+      Rounds,§aRange: §e1000 [Blocks],§aAccuracy: §e0.0 [Degrees/100 Blocks],§aDamage:
+      §e100 [Half Hearts],§aRate of Fire: §e56 [Rounds/Min]'
+    Permission: true, guns.use.m1garand
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 60, true
+    Ammo Capacity: 8
+    Remove Ammo Individually: false
+    Projectile Set: M1GarandBullet
+  Weapon Operation:
+    Attachment: true, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: SEMI-AUTOMATIC,SAFE
+    Damage Set: M1GarandDamage
+    Automatic Reload: true
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BLAZE_DEATH, 10, 1
+    Reload Sound: BLOCK_CHORUS_FLOWER_GROW, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+M16A4:
+  Item Parameters:
+    Name: §eM16A4
+    ID: m16a4
+    Weapon Item: CROSSBOW, 2, 1, true
+    Weapon Description: '§aCurrent modern U.S Service Rifle,§adeveloped during the
+      1960s, ,§aCaliber: §e5.56 x 45 NATO,§aWeapon Capacity: §e30 Rounds,§aRange:
+      §e500 [Blocks],§aAccuracy: §e2.8 [Degrees/100 Blocks],§aDamage: §e10 [Half Hearts],§aRate
+      of Fire: §e650 [Rounds/Min]'
+    Permission: false, guns.use.m16a1
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 69, true
+    Ammo Capacity: 30
+    Remove Ammo Individually: false
+    Projectile Set: M16Bullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: AUTOMATIC,BURST,SEMI-AUTOMATIC,SAFE
+    Damage Set: M16Damage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BAT_DEATH, 10, 2
+    Reload Sound: ENTITY_BAT_LOOP, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+MP40:
+  Item Parameters:
+    Name: §eMp-40
+    ID: mp40
+    Weapon Item: CROSSBOW, 3, 1, true
+    Weapon Description: '§aEarly WW2 German Sub-Machine Gun, ,§aCaliber: §e9 x 19
+      Parabellum,§aWeapon Capacity: §e32 Rounds,§aRange: §e75 [Blocks],§aAccuracy:
+      §e2.8 [Degrees/100 Blocks],§aDamage: §e7 [Half Hearts],§aRate of Fire: §e500
+      [Rounds/Min]'
+    Permission: false, guns.use.mp40
+  Ammunition Parameters:
+    Ammo Item: BOWL, 0, true
+    Ammo Capacity: 30
+    Remove Ammo Individually: false
+    Projectile Set: M16Bullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: AUTOMATIC,SAFE
+    Damage Set: M1GarandDamage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BLAZE_SHOOT, 10, 1
+    Reload Sound: ENTITY_BAT_TAKEOFF, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+LeeEnfield:
+  Item Parameters:
+    Name: §eLee-Enfield SMLE No.4
+    ID: leeenfield
+    Weapon Item: CROSSBOW, 4, 1, true
+    Weapon Description: '§aStandard Commonwealth Infantry Rifle,§aused from 1942 to
+      the present day, ,§aCaliber: §e7.7 x 56 NATO,§aWeapon Capacity: §e10 Rounds,§aRange:
+      §e700 [Blocks],§aAccuracy: §e1.2 [Degrees/100 Blocks],§aDamage: §e20 [Half Hearts],§aRate
+      of Fire: §e30 [Rounds/Min]'
+    Permission: false, guns.use.leeenfield
+  Ammunition Parameters:
+    Ammo Item: SCUTE, 0, true
+    Ammo Capacity: 10
+    Remove Ammo Individually: false
+    Projectile Set: M1GarandBullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 20
+    Reload Delay: 56
+    Firearm Type: MANUAL-ACTION,SAFE
+    Damage Set: LeeEnfieldDamage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_CAT_PURR, 10, 1
+    Reload Sound: ENTITY_CAT_PURREOW, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+G3:
+  Item Parameters:
+    Name: §eG3 Rifle
+    ID: g3
+    Weapon Item: CROSSBOW, 5, 1, true
+    Weapon Description: '§aCold War West German Infantry Rifle,§aalso referred to
+      as the HK-98, ,§aCaliber: §e7.62 x 51 NATO,§aWeapon Capacity: §e20 Rounds,§aRange:
+      §e400 [Blocks],§aAccuracy: §e2.8 [Degrees/100 Blocks],§aDamage: §e7 [Half Hearts],§aRate
+      of Fire: §e500 [Rounds/Min]'
+    Permission: false, guns.use.g3
+  Ammunition Parameters:
+    Ammo Item: PHANTOM_MEMBRANE, 0, true
+    Ammo Capacity: 20
+    Remove Ammo Individually: false
+    Projectile Set: M16Bullet
+  Weapon Operation:
+    Attachment: true, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: SEMI-AUTOMATIC,SAFE
+    Damage Set: G3Damage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BAT_HURT, 10, 1
+    Reload Sound: ENTITY_BAT_LOOP, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+AK47:
+  Item Parameters:
+    Name: §eAK-47
+    ID: ak47
+    Weapon Item: CROSSBOW, 6, 1, true
+    Weapon Description: '§aStandard Russian Assault Rifle,§acommonly used by small
+      militaries,§aand terrorist organizations, ,§aCaliber: §e7.62 x 39 NATO,§aWeapon
+      Capacity: §e30 Rounds,§aRange: §e300 [Blocks],§aAccuracy: §e5.2 [Degrees/100
+      Blocks],§aDamage: §e15 [Half Hearts],§aRate of Fire: §e500 [Rounds/Min]'
+    Permission: false, guns.use.ak47
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 46, true
+    Ammo Capacity: 30
+    Remove Ammo Individually: false
+    Projectile Set: AK47Bullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: AUTOMATIC,SEMI-AUTOMATIC,SAFE
+    Damage Set: AK47Damage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BAT_DEATH, 10, 1
+    Reload Sound: ENTITY_BAT_LOOP, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+M1Carbine:
+  Item Parameters:
+    Name: §eM1 Carbine
+    ID: m1carbine
+    Weapon Item: CROSSBOW, 7, 1, true
+    Weapon Description: '§aU.S Officer weapon during,§aWW2 and the Korean War, ,§aCaliber:
+      §e.30 Carbine,§aWeapon Capacity: §e15 Rounds,§aRange: §e100 [Blocks],§aAccuracy:
+      §e2.8 [Degrees/100 Blocks],§aDamage: §e7 [Half Hearts],§aRate of Fire: §e400
+      [Rounds/Min]'
+    Permission: false, guns.use.m1carbine
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 45, true
+    Ammo Capacity: 15
+    Remove Ammo Individually: false
+    Projectile Set: M1CarbineBullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: SEMI-AUTOMATIC,SAFE
+    Damage Set: M1CarbineDamage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BLAZE_DEATH, 10, 2
+    Reload Sound: ENTITY_BAT_TAKEOFF, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+FnScar:
+  Item Parameters:
+    Name: §eFn-Scar
+    ID: fnscar
+    Weapon Item: CROSSBOW, 8, 1, true
+    Weapon Description: '§aPrototype M16 replacement for,§athe U.S Military, ,§aCaliber:
+      §e5.56 x 45 NATO,§aWeapon Capacity: §e30 Rounds,§aRange: §e430 [Blocks],§aAccuracy:
+      §e3.2 [Degrees/100 Blocks],§aDamage: §e10 [Half Hearts],§aRate of Fire: §e500
+      [Rounds/Min]'
+    Permission: false, guns.use.fnscar
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 1, true
+    Ammo Capacity: 30
+    Remove Ammo Individually: false
+    Projectile Set: FnScarBullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 3
+    Reload Delay: 56
+    Firearm Type: AUTOMATIC,SEMI-AUTOMATIC,SAFE
+    Damage Set: M16Damage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_BAT_DEATH, 10, 1
+    Reload Sound: ENTITY_BAT_LOOP, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+TrenchGun:
+  Item Parameters:
+    Name: §eModel 1897 Trench Gun
+    ID: trenchgun
+    Weapon Item: CROSSBOW, 9, 1, true
+    Weapon Description: '§aU.S Army Shotgun during WW1 and WW2, ,§aCaliber: §e12 Guage
+      Leadshot,§aWeapon Capacity: §e6 Rounds,§aRange: §e65 [Blocks],§aAccuracy: §e10.4
+      [Degrees/100 Blocks],§aDamage: §e5 [Half Hearts],§aRate of Fire: §e15 [Rounds/Min]'
+    Permission: false, guns.use.trenchgun
+  Ammunition Parameters:
+    Ammo Item: IRON_HOE, 44, true
+    Ammo Capacity: 6
+    Remove Ammo Individually: false
+    Projectile Set: TrenchGunBullet
+  Weapon Operation:
+    Attachment: false, M7GrenadeLauncher
+    Shoot Delay: 28
+    Reload Delay: 120
+    Firearm Type: MANUAL-ACTION,SAFE
+    Damage Set: TrenchGunDamage
+    Automatic Reload: false
+    Right Click to Shoot: true
+    Jamming: false, 1000
+    Scope: false
+    Zoom Level: 2
+    Weight: 0
+    Crafting: false, M1GarandCrafting
+    Shift Weapon Drop: true
+  Sound Parameters:
+    Shoot Sound: ENTITY_WITHER_HURT, 10, 1
+    Reload Sound: ENTITY_WITHER_SHOOT, 1, 1
+    Hammer Sound: UI_BUTTON_CLICK, 2, 1
+```
+ProjectilesDatabase.yml
+```
+M1GarandBullet:
+  Projectile Set Name: M1GarandBullet
+  Projectile Type: ARROW
+  Projectile Velocity: 10
+  Projectile Spread: 0
+  Hipfire Spread: 0.2
+  Projectile Amount: 1
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+M16Bullet:
+  Projectile Set Name: M16Bullet
+  Projectile Type: ARROW
+  Projectile Velocity: 10
+  Projectile Spread: 0.2
+  Hipfire Spread: 1
+  Projectile Amount: 1
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+AK47Bullet:
+  Projectile Set Name: AK47Bullet
+  Projectile Type: ARROW
+  Projectile Velocity: 10
+  Projectile Spread: 0.4
+  Hipfire Spread: 0.6
+  Projectile Amount: 1
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+M1CarbineBullet:
+  Projectile Set Name: M1CarbineBullet
+  Projectile Type: ARROW
+  Projectile Velocity: 8
+  Projectile Spread: 0.15
+  Hipfire Spread: 0.3
+  Projectile Amount: 1
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+FnScarBullet:
+  Projectile Set Name: FnScarBullet
+  Projectile Type: ARROW
+  Projectile Velocity: 10
+  Projectile Spread: 0.2
+  Hipfire Spread: 0.4
+  Projectile Amount: 1
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+TrenchGunBullet:
+  Projectile Set Name: TrenchGunBullet
+  Projectile Type: ARROW
+  Projectile Velocity: 7
+  Projectile Spread: 0.7
+  Hipfire Spread: 0.7
+  Projectile Amount: 12
+  Particle Trail: false, M1GarandParticleTrail
+  Ride Projectile: false
+  Remove Arrow on Hit: false
+  Projectile Bounce: false
+  Cancel Enderpearl Teleport: true
+  Cancel Egg Spawn: true
+  Entity Hit Sound: ENTITY_EXPERIENCE_ORB_PICKUP, 2, 1
+```
+DamageDatabase.yml
+```
+M1GarandDamage:
+  Set Parameters:
+    Name: M1Garand Damage
+    Set ID: M1GarandDamage
+    Damage: 100
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 20
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+M16Damage:
+  Set Parameters:
+    Name: M16Damage
+    Set ID: M16Damage
+    Damage: 10
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 4
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+AK47Damage:
+  Set Parameters:
+    Name: AK47Damage
+    Set ID: AK47Damage
+    Damage: 15
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 4
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+LeeEnfieldDamage:
+  Set Parameters:
+    Name: LeeEnfieldDamage
+    Set ID: LeeEnfieldDamage
+    Damage: 20
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 4
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+G3Damage:
+  Set Parameters:
+    Name: G3Damage
+    Set ID: G3Damage
+    Damage: 7
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 4
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+M1CarbineDamage:
+  Set Parameters:
+    Name: M1CarbineDamage
+    Set ID: M1CarbineDamage
+    Damage: 7
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 4
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
+TrenchGunDamage:
+  Set Parameters:
+    Name: TrenchGunDamage
+    Set ID: TrenchGunDamage
+    Damage: 10
+    Headshot Modifier: 2.5
+    Repeat Effects: false, 0, 20
+    Delay Effects: false, 100
+    Use Effect Radius: false, 5, 5 ,5
+    Experience Gained: true, 10
+    Run on Projectile Hit: false
+  Potions Parameters:
+    Potion Effects: false
+    Potions:
+    - SLOWNESS, 150, 2
+    - BLINDNESS, 100, 2
+  Particle Parameters:
+    Particle Effects: false
+    Particles: M1GarandTrailParticle
+  Explosive Parameters:
+    Explosive: false
+    Explosive Size: 10
+    Incendiary: true
+    Block Damage: true
+  Set Block Parameters:
+    Set Block: false
+    Block Type: 35,1
+    Remove Blocks: false, 100, 1
+    Effect Shape: SQUARE
+    Hollow: true
+  Firework Parameters:
+    Firework: false, BALL, false, false
+    Firework Colors:
+    - RED
+    - GREEN
+  Lightning Parameters:
+    Strike Lightning: false
 ```
