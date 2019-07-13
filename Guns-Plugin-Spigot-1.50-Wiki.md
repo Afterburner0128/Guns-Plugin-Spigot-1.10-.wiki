@@ -176,6 +176,9 @@ The time it takes for the gun to shoot. This parameter is measured in ticks. For
 `Reload Delay: <ticks>`  
 The time it takes for the gun to reload. This parameter is measured in ticks. Please note that it is recommended if custom sounds are being used, that the reload sound matches the time it takes to reload.  
 `Amount of time it takes for the sound to complete x 20 = Reload Delay'
+### Recoil
+`Recoil Amount: <value>`  
+Everytime the weapon fires, the players crosshair will be moved by a randomly picked value between zero and the value chosen. Sometimes the recoil will be small, other times the recoil will be large. This is especially noticeable in automatic weapons, where the player must constantly be working to maintain their sights on target.
 ### Firearm Type
 ` Firearm Type: <SEMI-AUTOMATIC/AUTOMATIC/MANUAL-ACTION,BURST,SAFE>`   
 Sets the mode the gun uses. You can have multiple firing types with variables spaced with a comma. This will enable the select fire setting. The parameters are straight foreword, however the for MANUAL_ACTION weapons, the weapon cannot fire again until the shoot delay is complete, the shoot delay occurs after the gun is shot. For example the delay is 56 ticks, and I shoot the gun, I must wait 56 ticks before I can shoot again. These parameters can be used for anything other than what the parameter is specified for. For example I want a missile launcher where I want to have a delay at the end, I could use the MANUAL-ACTION parameter. In short the `<SEMI-AUTOMATIC/AUTOMATIC/MANUAL-ACTION,BURST,SAFE>` parameters are just different ways the weapon can fire, they do not hold any true value to what the weapons type.
@@ -558,12 +561,14 @@ M1Garand:
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 60, true
     Ammo Capacity: 8
+    Ammo Crafting: true, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M1GarandBullet
   Weapon Operation:
     Attachment: true, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 1.2
     Firearm Type: SEMI-AUTOMATIC,SAFE
     Damage Set: M1GarandDamage
     Automatic Reload: true
@@ -572,7 +577,7 @@ M1Garand:
     Scope: false
     Zoom Level: 2
     Weight: 0
-    Crafting: false, M1GarandCrafting
+    Crafting: true, M1GarandCrafting
     Shift Weapon Drop: true
   Sound Parameters:
     Shoot Sound: ENTITY_BLAZE_DEATH, 10, 1
@@ -587,16 +592,18 @@ M16A4:
       1960s, ,§aCaliber: §e5.56 x 45 NATO,§aWeapon Capacity: §e30 Rounds,§aRange:
       §e500 [Blocks],§aAccuracy: §e2.8 [Degrees/100 Blocks],§aDamage: §e10 [Half Hearts],§aRate
       of Fire: §e650 [Rounds/Min]'
-    Permission: false, guns.use.m16a1
+    Permission: false, guns.use.m16a4
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 69, true
     Ammo Capacity: 30
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M16Bullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 0.5
     Firearm Type: AUTOMATIC,BURST,SEMI-AUTOMATIC,SAFE
     Damage Set: M16Damage
     Automatic Reload: false
@@ -624,12 +631,14 @@ MP40:
   Ammunition Parameters:
     Ammo Item: BOWL, 0, true
     Ammo Capacity: 30
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M16Bullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 0.3
     Firearm Type: AUTOMATIC,SAFE
     Damage Set: M1GarandDamage
     Automatic Reload: false
@@ -657,12 +666,14 @@ LeeEnfield:
   Ammunition Parameters:
     Ammo Item: SCUTE, 0, true
     Ammo Capacity: 10
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M1GarandBullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 20
     Reload Delay: 56
+    Recoil Amount: 2
     Firearm Type: MANUAL-ACTION,SAFE
     Damage Set: LeeEnfieldDamage
     Automatic Reload: false
@@ -688,14 +699,16 @@ G3:
       of Fire: §e500 [Rounds/Min]'
     Permission: false, guns.use.g3
   Ammunition Parameters:
-    Ammo Item: PHANTOM_MEMBRANE, 0, true
+    Ammo Item: IRON_HOE, 58, true
     Ammo Capacity: 20
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M16Bullet
   Weapon Operation:
     Attachment: true, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 0.7
     Firearm Type: SEMI-AUTOMATIC,SAFE
     Damage Set: G3Damage
     Automatic Reload: false
@@ -723,12 +736,14 @@ AK47:
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 46, true
     Ammo Capacity: 30
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: AK47Bullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 1.2
     Firearm Type: AUTOMATIC,SEMI-AUTOMATIC,SAFE
     Damage Set: AK47Damage
     Automatic Reload: false
@@ -756,12 +771,14 @@ M1Carbine:
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 45, true
     Ammo Capacity: 15
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: M1CarbineBullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 0.3
     Firearm Type: SEMI-AUTOMATIC,SAFE
     Damage Set: M1CarbineDamage
     Automatic Reload: false
@@ -789,12 +806,14 @@ FnScar:
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 1, true
     Ammo Capacity: 30
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: FnScarBullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 3
     Reload Delay: 56
+    Recoil Amount: 0.7
     Firearm Type: AUTOMATIC,SEMI-AUTOMATIC,SAFE
     Damage Set: M16Damage
     Automatic Reload: false
@@ -821,12 +840,14 @@ TrenchGun:
   Ammunition Parameters:
     Ammo Item: IRON_HOE, 44, true
     Ammo Capacity: 6
+    Ammo Crafting: false, M1GarandAmmo
     Remove Ammo Individually: false
     Projectile Set: TrenchGunBullet
   Weapon Operation:
     Attachment: false, M7GrenadeLauncher
     Shoot Delay: 28
     Reload Delay: 120
+    Recoil Amount: 10
     Firearm Type: MANUAL-ACTION,SAFE
     Damage Set: TrenchGunDamage
     Automatic Reload: false
