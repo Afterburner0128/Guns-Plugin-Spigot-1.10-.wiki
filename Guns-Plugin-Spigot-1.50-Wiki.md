@@ -146,6 +146,9 @@ This is the item the plugin looks for whenever the gun is reloaded. Variables fo
 ### Ammo Capacity
 `Ammo Capacity: <value>`  
 The Ammo Capacity sets how many times the gun can be shot before it has to be reloaded. The gun can be forced to reload half empty, and with a half empty magazine/cartridge/clip whatever. For more information on the reloading system see the `Getting Started` section under `Reloading System`.
+### Ammo Crafting
+`Ammo Crafting: <true/false>, CraftingDatabaseID`  
+This section references the ability to craft your own ammunition. The CraftingDatabaseID references the CraftingDatabase.yml
 ### Remove Ammo Individually
 ` Remove Ammo Individually: <true/false>`  
 If the parameter is set true, one item (the item set by the Ammo Item parameter) will be equal to one bullet. When reloading the gun will remove and place however many rounds the gun requires, or are left in the gun with the number equal to the amount of ammo items. If the parameter is set to false, the gun will remove one item for however many rounds the gun needs, and or can hold. For example my gun requires 8 rounds of ammo, if set to false the plugin will remove one ammo item per reload. If set to true, the plugin will remove 8 ammo items to fill the gun.
@@ -202,6 +205,9 @@ If set to true, whenever the player right clicks the gun will shoot, dan left cl
 ### Jamming
 `Jamming: <true/false>,<value>`  
 When the gun jams it cannot be used any longer, and must be replaced by an other weapon. If set to false the gun will never jam. Setting the parameter to true, requires the value to be set. The higher the value the less likely the gun will jam.
+###Crafting
+`Crafting: <true/false>, CraftingDatabaseID`  
+This section references the ability to craft your own guns. The CraftingDatabaseID references the CraftingDatabase.yml
 ### Shift Weapon Drop
 `Shift Weapon Drop: <true/false>`  
 If set to true, you can drop the weapon by holding shift and your drop key, this will not trigger the reload. IF set to false, the weapon cannot be dropped without triggering the reload
